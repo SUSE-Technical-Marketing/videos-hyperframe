@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 -38 76 76">
+<!-- "Jingle": a small robot elf, same disc construction as Santa (origin = centre of the disc, r 36). White head, green elf hat, two round eyes. No ids. -->
+<circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+<path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#90ebcd" />
+<rect x="-9" y="13" width="18" height="9" rx="2.5" fill="#0c322c" /><circle cx="-4" cy="17.5" r="1.6" fill="#30ba78" /><circle cx="2" cy="17.5" r="1.6" fill="#ffffff" />
+<circle cx="-19" cy="-1" r="4.2" fill="#30ba78" /><circle cx="19" cy="-1" r="4.2" fill="#30ba78" />
+<rect x="-16" y="-17" width="32" height="30" rx="9" fill="#ffffff" />
+<path d="M-17 -14 L8 -33 L17 -14 Z" fill="#30ba78" /><circle cx="8" cy="-33" r="4.2" fill="#ffffff" />
+<circle cx="-6.5" cy="-3" r="3.3" fill="#0c322c" /><circle cx="6.5" cy="-3" r="3.3" fill="#0c322c" />
+<path d="M-6 5.5 C-3 9 3 9 6 5.5" fill="none" stroke="#0c322c" stroke-width="2" stroke-linecap="round" />
+</svg>

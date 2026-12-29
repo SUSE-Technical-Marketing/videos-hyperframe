@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-290 -225 580 229">
+<!-- Kitchen counter (560 wide, 80 tall) with a mixing bowl and a spoon on the right. Origin = bottom centre of the counter. No ids. -->
+<rect x="-280" y="-80" width="560" height="80" rx="14" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<path d="M140 -150 L178 -202" fill="none" stroke="#90ebcd" stroke-width="8" stroke-linecap="round" />
+<ellipse cx="184" cy="-210" rx="12" ry="9" fill="#90ebcd" />
+<path d="M20 -150 L200 -150 C200 -104 160 -82 110 -82 C60 -82 20 -104 20 -150 Z" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<rect x="14" y="-156" width="192" height="12" rx="6" fill="#90ebcd" />
+</svg>

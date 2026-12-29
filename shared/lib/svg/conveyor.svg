@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 84">
+<!-- A conveyor belt, 1220 wide. Origin = top-left; the belt surface (where things stand) is y 0. id: dash (moving stripes; the film animates stroke-dashoffset). -->
+<rect x="0" y="0" width="1220" height="38" rx="19" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<line id="dash" x1="26" y1="19" x2="1194" y2="19" stroke="#90ebcd" stroke-width="3" stroke-dasharray="14 22" opacity="0.55" />
+<circle cx="60" cy="58" r="14" fill="#01564a" stroke="#90ebcd" stroke-width="3" /><circle cx="370" cy="58" r="14" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<circle cx="680" cy="58" r="14" fill="#01564a" stroke="#90ebcd" stroke-width="3" /><circle cx="990" cy="58" r="14" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<circle cx="1160" cy="58" r="14" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+</svg>

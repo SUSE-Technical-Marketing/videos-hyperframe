@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -192 240 194">
+<!-- A small workshop (depot) with a packing list on its front; stands for one cluster. Origin = bottom centre on the ground line. 240 x 190.
+     ids: roof, body, lamp (status light), l0 l1 l2 (packing-list lines, width 56 = complete). Colours are set by the film. -->
+<rect x="40" y="-190" width="24" height="50" rx="4" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<rect id="body" x="-100" y="-110" width="200" height="110" rx="12" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<path id="roof" d="M-118 -106 L0 -188 L118 -106 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" />
+<circle id="lamp" cx="-52" cy="-58" r="22" fill="#bababa" />
+<rect x="8" y="-92" width="84" height="70" rx="8" fill="#0c322c" stroke="#90ebcd" stroke-width="2" />
+<rect id="l0" x="20" y="-78" width="56" height="8" rx="4" fill="#bababa" />
+<rect id="l1" x="20" y="-60" width="56" height="8" rx="4" fill="#bababa" />
+<rect id="l2" x="20" y="-42" width="56" height="8" rx="4" fill="#bababa" />
+</svg>

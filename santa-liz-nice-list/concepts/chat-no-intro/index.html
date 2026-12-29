@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Liz checks the list</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "SUSE"; src: url("assets/fonts/SUSE-wght.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: "SUSE Mono"; src: url("assets/fonts/SUSEMono-wght.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+      :root { --pine: #0c322c; --jungle: #30ba78; --jungle2: #025937; --pine2: #01564a; --mint: #90ebcd; --persimmon: #fe7c3f; --fog6: #bababa; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--pine); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--pine); font-family: "SUSE", system-ui, sans-serif; color: var(--white); text-align: left; }
+      .clip { position: absolute; inset: 0; }
+      .mono { font-family: "SUSE Mono", ui-monospace, monospace; font-weight: 500; }
+      .block { position: absolute; left: 72px; display: block; }
+      .svg-full { position: absolute; left: 0; top: 0; display: block; }
+      .logo { position: absolute; left: 1488px; top: 35px; width: 400px; height: 133px; display: block; }
+      .step-label { top: 80px; width: 1300px; font-size: 56px; font-weight: 500; line-height: 1.15; color: var(--fog6); }
+      .tw-caret { display: inline-block; width: 0; height: 1em; position: relative; }
+      .tw-caret::after { content: ""; position: absolute; left: 3px; top: 0.1em; width: 4px; height: 0.85em; background: var(--mint); }
+      #win { position: absolute; left: 72px; top: 190px; width: 1160px; height: 815px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px); mask-image: linear-gradient(to bottom, transparent 0, #000 36px); }
+      #chat { position: absolute; left: 0; top: 0; width: 1160px; height: 2200px; }
+      .msg { position: absolute; left: 0; width: 1160px; }
+      .avw { position: absolute; top: 0; width: 72px; height: 72px; }
+      .av { display: block; width: 72px; height: 72px; }
+      .av.liz { border-radius: 50%; background: var(--mint); border: 2px solid var(--mint); display: flex; align-items: center; justify-content: center; }
+      .av.liz img { width: 56px; height: 56px; display: block; }
+      .bub { position: absolute; top: 0; border-radius: 28px; padding: 18px 28px 18px; background: var(--jungle2); box-shadow: 0 14px 32px rgba(0,0,0,.28); }
+      .bub.liz { background: var(--pine2); border: 3px solid var(--mint); padding: 15px 25px 15px; }
+      .bub.santa { background: var(--jungle); color: var(--pine); }
+      .lab { display: block; height: 34px; font-size: 29px; line-height: 34px; color: var(--mint); margin-bottom: 8px; }
+      .bub.santa .lab { color: var(--pine); }
+      .tx { font-size: 36px; font-weight: 400; line-height: 46px; color: var(--white); }
+      .bub.santa .tx { color: var(--pine); font-weight: 500; }
+      .ln { display: block; white-space: nowrap; }
+      .pv { position: absolute; right: 24px; top: 14px; height: 44px; padding: 0 20px; border-radius: 22px; font-size: 29px; line-height: 44px; color: var(--pine); opacity: 0; }
+      .pv.ok { background: var(--jungle); }
+      .pv.bad { background: var(--persimmon); }
+      .pv.chk { background: transparent; color: var(--fog6); padding: 0; }
+      .btn { position: absolute; left: 25px; bottom: 18px; width: 240px; height: 62px; border-radius: 31px; background: var(--mint); color: var(--pine); font-size: 31px; line-height: 62px; text-align: center; opacity: 0; }
+      .btn > span { position: absolute; left: 0; top: 0; width: 100%; }
+      #btn-b { opacity: 0; }
+      #cursor { position: absolute; left: 0; top: 0; width: 56px; height: 56px; opacity: 0; }
+      .end-h { font-size: 112px; font-weight: 500; line-height: 1.04; letter-spacing: -0.015em; }
+      .end-sub { font-size: 52px; font-weight: 400; line-height: 1.22; color: var(--mint); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="1920" data-height="1080">
+
+      <section id="snow-clip" class="clip" data-start="0" data-duration="51" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+        <svg class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><circle id="sn0" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn1" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn2" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn3" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn4" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn5" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn6" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn7" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn8" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn9" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn10" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn11" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn12" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn13" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn14" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn15" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn16" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn17" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn18" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn19" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn20" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn21" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn22" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn23" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn24" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn25" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn26" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn27" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn28" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn29" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn30" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn31" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn32" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn33" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn34" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn35" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn36" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn37" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn38" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn39" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn40" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn41" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn42" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn43" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn44" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn45" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn46" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn47" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn48" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn49" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn50" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn51" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn52" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn53" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn54" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn55" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn56" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn57" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn58" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn59" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn60" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn61" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn62" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn63" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn64" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn65" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn66" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn67" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn68" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn69" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn70" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn71" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn72" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn73" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn74" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn75" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn76" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn77" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn78" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn79" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn80" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn81" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn82" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn83" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn84" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn85" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn86" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn87" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn88" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn89" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn90" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn91" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn92" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn93" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn94" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn95" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn96" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn97" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn98" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn99" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn100" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn101" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn102" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn103" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn104" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn105" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn106" r="1.6" fill="#fff" opacity="0.45"/><circle id="sn107" r="2.3" fill="#fff" opacity="0.65"/><circle id="sn108" r="1.0" fill="#fff" opacity="0.3"/><circle id="sn109" r="1.6" fill="#fff" opacity="0.45"/></svg>
+      </section>
+
+      <section id="tree-clip" class="clip" data-start="0" data-duration="51" data-track-index="2">
+        <svg id="tree-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="tree" opacity="0">
+            <rect x="1626" y="950" width="48" height="62" rx="8" fill="#01564a" />
+            <path d="M1650 360 L1780 560 L1520 560 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+            <path d="M1650 470 L1825 720 L1475 720 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+            <path d="M1650 600 L1865 960 L1435 960 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+            <path id="star" d="M1650 308 L1664 336 L1695 340 L1672 361 L1678 392 L1650 377 L1622 392 L1628 361 L1605 340 L1636 336 Z" fill="#90ebcd" stroke="#0c322c" stroke-width="3" stroke-linejoin="round" opacity="0.35" />
+            <circle id="star-glow" cx="1650" cy="352" r="62" fill="#90ebcd" opacity="0" />
+            <g id="lt0"><circle id="lg0" cx="1650" cy="420" r="17" fill="#90ebcd" opacity="0"/><circle id="lc0" cx="1650" cy="420" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt1"><circle id="lg1" cx="1622" cy="500" r="17" fill="#90ebcd" opacity="0"/><circle id="lc1" cx="1622" cy="500" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt2"><circle id="lg2" cx="1680" cy="520" r="17" fill="#90ebcd" opacity="0"/><circle id="lc2" cx="1680" cy="520" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt3"><circle id="lg3" cx="1620" cy="580" r="17" fill="#90ebcd" opacity="0"/><circle id="lc3" cx="1620" cy="580" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt4"><circle id="lg4" cx="1690" cy="600" r="17" fill="#90ebcd" opacity="0"/><circle id="lc4" cx="1690" cy="600" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt5"><circle id="lg5" cx="1580" cy="680" r="17" fill="#90ebcd" opacity="0"/><circle id="lc5" cx="1580" cy="680" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt6"><circle id="lg6" cx="1650" cy="660" r="17" fill="#90ebcd" opacity="0"/><circle id="lc6" cx="1650" cy="660" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt7"><circle id="lg7" cx="1720" cy="690" r="17" fill="#90ebcd" opacity="0"/><circle id="lc7" cx="1720" cy="690" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt8"><circle id="lg8" cx="1560" cy="760" r="17" fill="#90ebcd" opacity="0"/><circle id="lc8" cx="1560" cy="760" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt9"><circle id="lg9" cx="1650" cy="780" r="17" fill="#90ebcd" opacity="0"/><circle id="lc9" cx="1650" cy="780" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt10"><circle id="lg10" cx="1740" cy="760" r="17" fill="#90ebcd" opacity="0"/><circle id="lc10" cx="1740" cy="760" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt11"><circle id="lg11" cx="1500" cy="880" r="17" fill="#90ebcd" opacity="0"/><circle id="lc11" cx="1500" cy="880" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt12"><circle id="lg12" cx="1600" cy="900" r="17" fill="#90ebcd" opacity="0"/><circle id="lc12" cx="1600" cy="900" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt13"><circle id="lg13" cx="1700" cy="890" r="17" fill="#90ebcd" opacity="0"/><circle id="lc13" cx="1700" cy="890" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g><g id="lt14"><circle id="lg14" cx="1800" cy="880" r="17" fill="#90ebcd" opacity="0"/><circle id="lc14" cx="1800" cy="880" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+          </g>
+          <g id="gifts" opacity="0">
+            <g id="gift0" opacity="0"><rect x="1440" y="950" width="96" height="64" rx="10" fill="#30ba78" stroke="#0c322c" stroke-width="3"/><rect x="1482" y="950" width="12" height="64" fill="#90ebcd"/></g>
+            <g id="gift1" opacity="0"><rect x="1750" y="940" width="110" height="74" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="3"/><rect x="1798" y="940" width="14" height="74" fill="#90ebcd"/></g>
+            <g id="gift2" opacity="0"><rect x="1550" y="972" width="70" height="42" rx="8" fill="#90ebcd" stroke="#0c322c" stroke-width="3"/><rect x="1580" y="972" width="10" height="42" fill="#30ba78"/></g>
+          </g>
+          <line x1="1380" y1="1014" x2="1920" y2="1014" stroke="#bababa" stroke-width="3" opacity="0.4"/>
+        </svg>
+      </section>
+
+      <section id="story" class="clip" data-start="0" data-duration="37" data-track-index="3">
+        <div class="block step-label" id="h1">Somewhere on the North Pole...</div>
+        <div id="win" data-layout-allow-overflow><div id="chat" data-layout-allow-overflow>
+          <div class="msg" id="m1" style="top:30px;height:132px;opacity:0">
+            <div class="avw" style="left:1088px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78"/><ellipse cx="0" cy="-8" rx="12" ry="13" fill="#90ebcd"/><path d="M-13 -5 C-15 16 15 16 13 -5 C8 3 -8 3 -13 -5 Z" fill="#ffffff"/><circle cx="-4.2" cy="-10" r="1.4" fill="#0c322c"/><circle cx="4.2" cy="-10" r="1.4" fill="#0c322c"/><path d="M-14 -17 C-14 -35 14 -35 14 -17 Z" fill="#30ba78"/><rect x="-16" y="-20" width="32" height="7" rx="3.5" fill="#ffffff"/><circle cx="13" cy="-31" r="4.5" fill="#ffffff"/></svg></div>
+            <div class="bub santa" style="left:262px;width:810px;height:132px"><span class="lab mono">Santa</span><div class="tx" id="m1-tx"><span class="ln">Liz, make a list of what's naughty and nice.</span></div></div>
+          </div>
+          <div class="msg" id="m2" style="top:186px;height:270px;opacity:0">
+            <div class="avw" style="left:0px"><div class="av liz"><img src="assets/logos/liz-icon.svg" alt="Liz" /></div></div>
+            <div class="bub liz" style="left:88px;width:777px;height:270px"><span class="lab mono">Liz</span><div class="tx" id="m2-tx"><span class="ln">I'll make a plan and ask each crew member:</span><span class="ln">1. Rancher agent: clusters and workloads</span><span class="ln">2. Observability agent: alerts</span><span class="ln">3. Security agent: vulnerable workloads</span></div></div>
+          </div>
+          <div class="msg" id="m3" style="top:480px;height:132px;opacity:0">
+            <div class="avw" style="left:56px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><rect x="-17" y="-17" width="14" height="14" rx="3" fill="#90ebcd"/><rect x="3" y="-17" width="14" height="14" rx="3" fill="#90ebcd"/><rect x="-17" y="3" width="14" height="14" rx="3" fill="#90ebcd"/><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#90ebcd" stroke-width="3"/></svg></div>
+            <div class="bub crew" style="left:144px;width:661px;height:132px"><span class="lab mono">Rancher agent</span><span class="pv ok mono" id="m3-ok">nice</span><div class="tx" id="m3-tx"><span class="ln">Clusters and workloads are healthy.</span></div></div>
+          </div>
+          <div class="msg" id="m4" style="top:636px;height:132px;opacity:0">
+            <div class="avw" style="left:56px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><path d="M-20 0 C-10 -15 10 -15 20 0 C10 15 -10 15 -20 0 Z" fill="none" stroke="#90ebcd" stroke-width="3.5" stroke-linejoin="round"/><circle r="6" fill="#90ebcd"/></svg></div>
+            <div class="bub crew" style="left:144px;width:544px;height:132px"><span class="lab mono">Observability agent</span><span class="pv ok mono" id="m4-ok">nice</span><div class="tx" id="m4-tx"><span class="ln">No alerts right now.</span></div></div>
+          </div>
+          <div class="msg" id="m5" style="top:792px;height:178px;opacity:0">
+            <div class="avw" style="left:56px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><path d="M0 -20 L16 -13 L16 3 C16 13 8 19 0 22 C-8 19 -16 13 -16 3 L-16 -13 Z" fill="none" stroke="#90ebcd" stroke-width="3.5" stroke-linejoin="round"/><path d="M-6 1 L-1 7 L8 -5" fill="none" stroke="#90ebcd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="bub crew" style="left:144px;width:827px;height:178px"><span class="lab mono">Security agent</span><span class="pv bad mono" id="m5-bad">naughty</span><div class="tx" id="m5-tx"><span class="ln">Found an nginx pod in the 'gift-distribution'</span><span class="ln">namespace that is vulnerable to nginx2root.</span></div></div>
+          </div>
+          <div class="msg" id="m6" style="top:994px;height:178px;opacity:0">
+            <div class="avw" style="left:0px"><div class="av liz"><img src="assets/logos/liz-icon.svg" alt="Liz" /></div></div>
+            <div class="bub liz" style="left:88px;width:710px;height:178px"><span class="lab mono">Liz</span><div class="tx" id="m6-tx"><span class="ln">Asking the SUSE Application Collection</span><span class="ln">agent for a secured nginx image.</span></div></div>
+          </div>
+          <div class="msg" id="m7" style="top:1196px;height:178px;opacity:0">
+            <div class="avw" style="left:56px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><rect x="-19" y="-15" width="38" height="30" rx="5" fill="none" stroke="#90ebcd" stroke-width="3.5"/><rect x="-19" y="-15" width="38" height="9" rx="4" fill="#90ebcd"/><rect x="-8" y="3" width="16" height="6" rx="3" fill="#90ebcd"/></svg></div>
+            <div class="bub crew" style="left:144px;width:644px;height:178px"><span class="lab mono">SUSE Application Collection agent</span><div class="tx" id="m7-tx"><span class="ln">There is a hardened nginx image in</span><span class="ln">SUSE Application Collection.</span></div></div>
+          </div>
+          <div class="msg" id="m8" style="top:1398px;height:262px;opacity:0">
+            <div class="avw" style="left:0px"><div class="av liz"><img src="assets/logos/liz-icon.svg" alt="Liz" /></div></div>
+            <div class="bub liz" style="left:88px;width:594px;height:262px"><span class="lab mono">Liz</span><div class="tx" id="m8-tx"><span class="ln">Shall I switch the nginx pod to</span><span class="ln">the hardened version?</span></div><span class="btn mono" id="btn"><span id="btn-a">Approve</span><span id="btn-b">Approved</span></span></div>
+          </div>
+          <div class="msg" id="m9" style="top:1684px;height:132px;opacity:0">
+            <div class="avw" style="left:0px"><div class="av liz"><img src="assets/logos/liz-icon.svg" alt="Liz" /></div></div>
+            <div class="bub liz" style="left:88px;width:860px;height:132px"><span class="lab mono">Liz</span><div class="tx" id="m9-tx"><span class="ln">Switched the nginx pod to the hardened version.</span></div></div>
+          </div>
+          <div class="msg" id="m10" style="top:1840px;height:178px;opacity:0">
+            <div class="avw" style="left:56px"><svg class="av" viewBox="-36 -36 72 72" width="72" height="72" xmlns="http://www.w3.org/2000/svg"><circle r="35" fill="#01564a" stroke="#90ebcd" stroke-width="2"/><path d="M0 -20 L16 -13 L16 3 C16 13 8 19 0 22 C-8 19 -16 13 -16 3 L-16 -13 Z" fill="none" stroke="#90ebcd" stroke-width="3.5" stroke-linejoin="round"/><path d="M-6 1 L-1 7 L8 -5" fill="none" stroke="#90ebcd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="bub crew" style="left:144px;width:511px;height:178px"><span class="lab mono">Security agent</span><span class="pv bad mono" id="m10-bad">naughty</span><span class="pv ok mono" id="m10-ok">nice</span><div class="tx" id="m10-tx"><span class="ln">The nginx pod is nice now.</span><span class="ln">Checked again: nice.</span></div></div>
+          </div>
+          <div class="msg" id="m11" style="top:2042px;height:132px;opacity:0">
+            <div class="avw" style="left:0px"><div class="av liz"><img src="assets/logos/liz-icon.svg" alt="Liz" /></div></div>
+            <div class="bub liz" style="left:88px;width:644px;height:132px"><span class="lab mono">Liz</span><div class="tx" id="m11-tx"><span class="ln">Checked twice. Nice list complete.</span></div></div>
+          </div>
+        </div></div>
+        <svg id="cursor" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" data-layout-ignore><path d="M10 6 L10 44 L21 34 L29 50 L36 47 L28 31 L43 31 Z" fill="#ffffff" stroke="#0c322c" stroke-width="3" stroke-linejoin="round"/></svg>
+      </section>
+
+      <section id="end" class="clip" data-hold data-start="37.5" data-duration="13.5" data-track-index="3">
+        <div class="block end-h" id="e-h1" style="top: 300px; width: 1300px">Happy holidays</div>
+        <div class="block end-h" id="e-h2" style="top: 428px; width: 1300px">from Liz and the crew.</div>
+        <div class="block end-sub" id="e-sub" style="top: 610px; width: 1300px">Make the list. Check it twice. Approve once.</div>
+        <img id="e-liz" src="assets/logos/liz-extension-icon.svg" alt="Liz" style="position:absolute; left:72px; top:770px; width:200px; height:200px" />
+        <div id="e-cap" class="mono" style="position:absolute; left:296px; top:850px; font-size:40px; color: var(--mint)">Liz</div>
+      </section>
+
+      <section id="logo-clip" class="clip" data-start="0" data-duration="51" data-track-index="4">
+        <img class="logo" id="logo" src="assets/SUSE_Logo-hor_L_Green-White-neg_sRGB.svg" alt="SUSE" />
+      </section>
+    </div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const $ = (id) => document.getElementById(id);
+        const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+        const fadeUp = (sel, at, dist) => tl.fromTo(sel, { opacity: 0, y: dist == null ? 28 : dist }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, at);
+        const fadeOut = (sel, at) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, at);
+
+        // typewriter: the header at 24 characters/s, chat messages at 42 characters/s, mint caret
+        const typers = [];
+        const initTyper = (id, t0, cps) => {
+          const host = $(id), chars = [];
+          const walk = (node) => Array.from(node.childNodes).forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              for (const ch of n.textContent) { const sp = document.createElement("span"); sp.textContent = ch; frag.appendChild(sp); chars.push(sp); }
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1) walk(n);
+          });
+          walk(host);
+          const caret = document.createElement("span"); caret.className = "tw-caret";
+          typers.push({ chars, caret, t0, cps, last: -1 });
+        };
+        const runTypers = (t) => typers.forEach((ty) => {
+          const len = ty.chars.length, n = Math.max(0, Math.min(len, Math.floor((t - ty.t0) * ty.cps)));
+          if (n !== ty.last) {
+            ty.chars.forEach((c, i) => (c.style.opacity = i < n ? "1" : "0"));
+            if (n < len) ty.chars[n].before(ty.caret); else ty.chars[len - 1].after(ty.caret);
+            ty.last = n;
+          }
+          ty.caret.style.opacity = t >= ty.t0 && t < ty.t0 + len / ty.cps ? "1" : "0";
+        });
+        initTyper("h1", 0.8, 24);
+
+        const MSG = [{"id": "m1", "t": 1.8, "end": 3.198, "scroll": 0, "top": 30, "h": 132}, {"id": "m2", "t": 4.0, "end": 7.945, "scroll": 0, "top": 186, "h": 270}, {"id": "m3", "t": 8.8, "end": 9.983, "scroll": 0, "top": 480, "h": 132}, {"id": "m4", "t": 10.6, "end": 11.426, "scroll": 0, "top": 636, "h": 132}, {"id": "m5", "t": 12.4, "end": 14.845, "scroll": 165, "top": 792, "h": 178}, {"id": "m6", "t": 15.8, "end": 17.817, "scroll": 367, "top": 994, "h": 178}, {"id": "m7", "t": 19.2, "end": 21.026, "scroll": 569, "top": 1196, "h": 178}, {"id": "m8", "t": 22.4, "end": 23.988, "scroll": 855, "top": 1398, "h": 262}, {"id": "m9", "t": 27.2, "end": 28.669, "scroll": 1011, "top": 1684, "h": 132}, {"id": "m10", "t": 29.2, "end": 30.645, "scroll": 1213, "top": 1840, "h": 178}, {"id": "m11", "t": 32.8, "end": 33.96, "scroll": 1369, "top": 2042, "h": 132}];
+        // the chat window scrolls up as new messages arrive
+        let lastS = 0;
+        MSG.forEach((m, i) => {
+          initTyper(m.id + "-tx", m.t + 0.35, 42);
+          fadeUp("#" + m.id, m.t, 18);
+          if (m.scroll !== lastS) { tl.fromTo("#chat", { y: -lastS }, { y: -m.scroll, duration: 0.7, ease: "power2.inOut", immediateRender: false }, m.t - 0.1); lastS = m.scroll; }
+        });
+        tl.set("#chat", { y: 0 }, 0);
+        // a message that has scrolled out of the window is faded out for good (nothing hidden stays on the timeline)
+        MSG.forEach((m, i) => {
+          const j = MSG.findIndex((n) => n.scroll >= m.top + m.h - 10);
+          if (j > i) fadeOut("#" + m.id, MSG[j].t + 0.6);
+        });
+
+        // pills appear when the message has been typed
+        const pill = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+        const byId = Object.fromEntries(MSG.map((m) => [m.id, m]));
+        pill("#m3-ok", byId.m3.end + 0.1);
+        pill("#m4-ok", byId.m4.end + 0.1);
+        pill("#m5-bad", byId.m5.end + 0.1);
+        // the naughty item goes to nice, and is checked again
+        pill("#m10-bad", byId.m10.t + 0.3);
+        tl.fromTo("#m10-bad", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, byId.m10.t + 1.4);
+        pill("#m10-ok", byId.m10.t + 1.5);
+
+        // Liz asks, a person clicks Approve
+        fadeUp("#btn", byId.m8.end + 0.4, 12);
+        tl.fromTo("#cursor", { opacity: 0, x: 305 + 260, y: 946 + 90 }, { opacity: 1, x: 305, y: 946, duration: 1.0, ease: "power2.inOut" }, byId.m8.end + 1.6);
+        tl.fromTo("#btn", { scale: 1 }, { scale: 0.93, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, byId.m8.end + 2.9);
+        tl.fromTo("#btn-a", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, byId.m8.end + 3.0);
+        tl.fromTo("#btn-b", { opacity: 0 }, { opacity: 1, duration: 0.3 }, byId.m8.end + 3.0);
+        tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, byId.m8.end + 3.5);
+
+        // tree, gifts, end card
+        tl.fromTo("#tree", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 0.3);
+        [0, 1, 2].forEach((i) => fadeUp("#gift" + i, 34.16 + 0.4 * i, 20));
+        tl.fromTo("#gifts", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 34.16 - 0.1);
+        fadeOut("#story", 37.0 - 0.6);
+        fadeUp("#e-h1", 37.5 + 0.6);
+        fadeUp("#e-h2", 37.5 + 1.6);
+        fadeUp("#e-sub", 37.5 + 3.2);
+        tl.fromTo("#e-liz", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.8)" }, 37.5 + 4.4);
+        fadeUp("#e-cap", 37.5 + 4.8, 12);
+
+        // snow and tree lights: pure functions of t
+        const LTm3 = byId.m3.end + 0.1, LTm4 = byId.m4.end + 0.1, LTm10 = byId.m10.t + 1.5, LTall = byId.m11.end;
+        const LT = [LTm3, LTm3, LTm3, LTm3, LTm3, LTm4, LTm4, LTm4, LTm4, LTm4, LTm10, LTm10, LTm10, LTall, LTall];
+        const NF = 110, flakes = Array.from({ length: NF }, (_, i) => $("sn" + i));
+        function render(t) {
+          // a gusting wind (integral of a sum of slow sines) pushes the flakes sideways; near flakes drift further and fall faster
+          const wind = 150 * (1 - Math.cos(0.35 * t)) / 0.35 * 0.35 + 36 * Math.sin(0.9 * t + 1) - 36 * Math.sin(1);
+          flakes.forEach((f, i) => {
+            const d = (i * 7) % 3, k = [0.45, 0.8, 1.25][d];
+            const x0 = (i * 211) % 1920, y0 = (i * 397) % 1100, sp = [26, 44, 70][d] + ((i * 17) % 14), sw = (10 + ((i * 7) % 18)) * k;
+            const x = (((x0 + wind * k + sw * Math.sin(0.9 * t + i * 1.3) + 40) % 1960) + 1960) % 1960 - 20;
+            const y = ((y0 + sp * t + 9 * Math.sin(1.7 * t + i)) % 1100 + 1100) % 1100 - 20;
+            f.setAttribute("cx", x.toFixed(1)); f.setAttribute("cy", y.toFixed(1));
+          });
+          for (let i = 0; i < LT.length; i++) {
+            const on = t >= LT[i], k = clamp01((t - LT[i]) / 0.5), tw = 0.75 + 0.25 * Math.sin(2.2 * t + i * 1.7);
+            $("lc" + i).setAttribute("fill", on ? (i % 2 ? "#ffffff" : "#90ebcd") : "#01564a");
+            $("lg" + i).setAttribute("opacity", (on ? 0.34 * tw * k : 0).toFixed(3));
+          }
+          $("star").setAttribute("opacity", (t >= LTall ? 1 : 0.35).toFixed(2));
+          $("star-glow").setAttribute("opacity", (t >= LTall ? 0.22 * (0.8 + 0.2 * Math.sin(2.2 * t)) * clamp01((t - LTall) / 0.6) : 0).toFixed(3));
+          runTypers(t);
+        }
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: 51, duration: 51, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+        render(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

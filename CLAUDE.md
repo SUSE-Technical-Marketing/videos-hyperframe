@@ -7,6 +7,7 @@ hyperframe/
   mise.toml            tools (node, ffmpeg), the pinned CLI version, all tasks
   scripts/lib.sh       helpers the tasks use
   shared/brand/        SUSE fonts and logos, copied into every new project
+  shared/lib/          reusable film parts: svg/*.svg art, suse_parts (loader + generators), CATALOG.md, gallery.py
   <project>/           index.html, assets/, BRIEF.md, renders/   (renders/ is git-ignored)
 ```
 
@@ -27,6 +28,8 @@ mise run render:hd <project> -- --start 40 --end 60   # extra flags go after --;
 ```
 
 One CLI version (`HYPERFRAMES_VERSION` in `mise.toml`) renders every project. Projects' own `npm run` scripts may pin an older one; use the mise tasks for deliverables.
+
+**Reuse before drawing.** Santa, Sue-style headshots, the sleigh, the tree with lights, gifts, the floor and the verify panel live in `shared/lib/svg/`; snow and the landscape are generators in `shared/lib/suse_parts`. A film's generator inlines them with `inline(...)` (see `shared/lib/CATALOG.md`). Add new reusable art there, not into one film's script.
 
 ## Making a video
 
@@ -92,6 +95,34 @@ Authoring against a draft voice and re-timing afterwards is normal; do not rewri
 **Sound.** A voiceover video gets a bed of calm ambient music at about 0.18, swelling to 0.4 once the voice has ended and fading out over the last 4 s. For a chapter that has a place (the factory), add a matching bed (industrial, about 0.12) and a one-shot ambience (about 0.2), dip the calm bed to about 0.05 underneath and crossfade clip copies by 2 s. Sound effects are rare and quiet. Find music and effects with `npx hyperframes media-use resolve --type bgm|sfx --intent "..."`.
 
 **Pacing.** Short films in this style run 2 to 3 minutes at about 140 words a minute, a new scene every 10 to 15 s. The end card holds at least 12 s after the voice so people can scan the codes.
+
+## AI-generated video card (OPTIONAL)
+
+When the user asks for it, display the AI-generated video card in the bottom-left corner of the video.
+It should remain visible for the duration specified in the placement section and follow the design guidelines outlined below.
+
+The AI disclosure card used on every video made with the SUSE video kit. Same design as in the videos:
+Claude spark, "AI-generated video" in SUSE Bold, and one line in SUSE Regular, 16 px each.
+
+| File | Use |
+|---|---|
+| `ai-generated-card.svg` | **Default.** Voice-over and visuals made with AI. Text outlined (vector paths): looks the same in any tool, no font install needed |
+| `ai-generated-card-visuals-only.svg` | Same, when a human recorded the voice: "Visuals created with AI" |
+| `*-editable.svg` | Live text in the SUSE font (embedded, SIL OFL 1.1) for rewording in Inkscape/Figma/browser. PowerPoint/Keynote may not honour embedded fonts: use the outlined files there |
+
+### Placement in a 1920x1080 video
+
+- Bottom-left corner: **24 px from the left, 10 px from the bottom**. Card is 56 px high
+  (351 px wide for the default, 245 px for "visuals only"). Scale it proportionally for other resolutions
+  (e.g. 2x for 4K). The SVG canvas has 2 px of margin and the 5 px drop shadow below the card.
+- On screen from 0.8 s (slide in from the left, ~0.6 s) to the last frame.
+- Keep other content out of the corner (x < 420, y > 1010).
+- Don't resize it relative to the frame or restyle it: this exact version was approved.
+  Rewording is fine, but keep "AI-generated" in the title.
+
+Colors: card `#0d3f36`, border `#2f6b5e` (1.5 px), accent bar `#90ebcd`, title `#ffffff`,
+sub line `#9fbab2`, spark `#D97757` (Claude coral). Font: SUSE (fonts.google.com/specimen/SUSE),
+license in `OFL-SUSE-font.txt`.
 
 ## Facts and data
 

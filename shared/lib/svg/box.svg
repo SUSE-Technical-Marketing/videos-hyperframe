@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -176 200 178">
+<!-- A gift-wrapped box (green paper, white ribbon and bow). Origin = bottom centre. 200 x 176.
+     id: lid (lid, ribbon and bow together; the film lifts it off with y and fades it). -->
+<rect x="-88" y="-118" width="176" height="118" rx="8" fill="#30ba78" stroke="#90ebcd" stroke-width="3" />
+<rect x="-15" y="-118" width="30" height="118" fill="#ffffff" />
+<g id="lid">
+<rect x="-98" y="-146" width="196" height="32" rx="8" fill="#30ba78" stroke="#90ebcd" stroke-width="3" />
+<rect x="-15" y="-146" width="30" height="32" fill="#ffffff" />
+<path d="M0 -150 C-10 -178 -44 -178 -40 -156 C-38 -144 -12 -146 0 -150 Z" fill="#ffffff" stroke="#90ebcd" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M0 -150 C10 -178 44 -178 40 -156 C38 -144 12 -146 0 -150 Z" fill="#ffffff" stroke="#90ebcd" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="0" cy="-150" r="9" fill="#ffffff" stroke="#90ebcd" stroke-width="2.5" />
+</g>
+</svg>

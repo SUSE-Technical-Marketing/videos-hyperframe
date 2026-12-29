@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -90 480 100">
+<!-- Three gifts standing on the ground line, positioned around a tree at the origin (tree axis). Ids g0 (green), g1 (dark with mint ribbon), g2 (mint). -->
+<g id="g0"><rect x="-210" y="-62" width="96" height="64" rx="10" fill="#30ba78" stroke="#0c322c" stroke-width="3"/><rect x="-168" y="-62" width="12" height="64" fill="#90ebcd"/></g>
+<g id="g1"><rect x="100" y="-72" width="110" height="74" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="3"/><rect x="148" y="-72" width="14" height="74" fill="#90ebcd"/></g>
+<g id="g2"><rect x="-100" y="-40" width="70" height="42" rx="8" fill="#90ebcd" stroke="#0c322c" stroke-width="3"/><rect x="-70" y="-40" width="10" height="42" fill="#30ba78"/></g>
+</svg>

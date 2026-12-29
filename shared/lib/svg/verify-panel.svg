@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 685">
+<!-- The 'checkmark report' as an ingredient label, wording B (verify panel). Origin = top-left of the panel (800x685). Groups pa (frame, title, progress), pr0..pr3 (rows), seal (signature strip); #prog grows by width 0 to 736. -->
+<g id="pa">
+<rect x="0" y="0" width="800" height="685" rx="22" fill="#01564a" stroke="#bababa" stroke-width="4" />
+<circle cx="34" cy="30" r="7" fill="#bababa" />
+<circle cx="60" cy="30" r="7" fill="#bababa" />
+<circle cx="86" cy="30" r="7" fill="#bababa" />
+<text x="120" y="39" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Label: SUSE Application Collection</text>
+<line x1="0" y1="60" x2="800" y2="60" stroke="#bababa" stroke-width="3" />
+<rect x="32" y="77" width="736" height="8" rx="4" fill="#bababa" opacity="0.3" />
+<rect id="prog" x="32" y="77" width="0" height="8" rx="4" fill="#30ba78" />
+</g>
+<g id="pr0">
+<rect x="4" y="101" width="792" height="120" fill="#025937" />
+<text x="32" y="147" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">Who made it?</text>
+<text x="32" y="191" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Built by SUSE · SLSA Level 3</text>
+<circle cx="742" cy="161" r="24" fill="#30ba78" />
+<path d="M731 161 L739 170 L754 151" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pr1">
+<line x1="32" y1="221" x2="768" y2="221" stroke="#bababa" stroke-width="2" opacity="0.4" />
+<text x="32" y="267" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">What's in it?</text>
+<text x="32" y="311" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Ingredient list · SPDX · CycloneDX</text>
+<circle cx="742" cy="281" r="24" fill="#30ba78" />
+<path d="M731 281 L739 290 L754 271" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pr2">
+<line x1="32" y1="341" x2="768" y2="341" stroke="#bababa" stroke-width="2" opacity="0.4" />
+<text x="32" y="387" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">Anything nasty?</text>
+<text x="32" y="431" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Scanned: CVE · antivirus</text>
+<circle cx="742" cy="401" r="24" fill="#30ba78" />
+<path d="M731 401 L739 410 L754 391" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pr3">
+<line x1="32" y1="461" x2="768" y2="461" stroke="#bababa" stroke-width="2" opacity="0.4" />
+<text x="32" y="507" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">Does it matter?</text>
+<text x="32" y="551" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Only real risks · OpenVEX · CISA KEV</text>
+<circle cx="742" cy="521" r="24" fill="#30ba78" />
+<path d="M731 521 L739 530 L754 511" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="seal">
+<rect x="10" y="597" width="780" height="72" rx="18" fill="#30ba78" />
+<text x="36" y="643" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">Not tampered with: signed with sigstore</text>
+</g>
+</svg>

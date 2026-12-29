@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -266 140 268">
+<!-- A nutcracker soldier guard. Origin = bottom centre (feet). 140 x 266, about 262 tall.
+     ids: head (the film nods it with y, shakes it with x), armR (the resting right arm and hand; hide it while `hand` is raised), hand (raised palm on its own arm, starts hidden). The film puts the logo over the chest (centre about 0 -108, 84 wide). -->
+<rect x="-34" y="-16" width="30" height="16" rx="5" fill="#0c322c" /><rect x="4" y="-16" width="30" height="16" rx="5" fill="#0c322c" />
+<rect x="-32" y="-72" width="26" height="58" fill="#01564a" stroke="#90ebcd" stroke-width="2" /><rect x="6" y="-72" width="26" height="58" fill="#01564a" stroke="#90ebcd" stroke-width="2" />
+<rect x="-44" y="-152" width="88" height="86" rx="10" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<rect x="-44" y="-94" width="88" height="8" fill="#90ebcd" />
+<rect x="-64" y="-146" width="20" height="66" rx="10" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<circle cx="-54" cy="-76" r="11" fill="#ffffff" /><g id="armR"><rect x="44" y="-146" width="20" height="66" rx="10" fill="#025937" stroke="#90ebcd" stroke-width="3" /><circle cx="54" cy="-76" r="11" fill="#ffffff" /></g>
+<g id="hand"><path d="M58 -128 L66 -176" stroke="#90ebcd" stroke-width="22" stroke-linecap="round" /><path d="M58 -128 L66 -176" stroke="#025937" stroke-width="16" stroke-linecap="round" /><circle cx="66" cy="-184" r="15" fill="#ffffff" stroke="#90ebcd" stroke-width="3" /></g>
+<g id="head">
+<rect x="-27" y="-216" width="54" height="64" rx="11" fill="#90ebcd" />
+<path d="M-20 -178 C-12 -166 -4 -170 0 -175 C4 -170 12 -166 20 -178 C14 -158 -14 -158 -20 -178 Z" fill="#ffffff" />
+<circle cx="-10" cy="-196" r="4.2" fill="#0c322c" /><circle cx="10" cy="-196" r="4.2" fill="#0c322c" />
+<path d="M-15 -162 L15 -162" stroke="#0c322c" stroke-width="2.4" stroke-linecap="round" />
+<rect x="-29" y="-252" width="58" height="42" rx="5" fill="#0c322c" stroke="#90ebcd" stroke-width="2.5" />
+<rect x="-29" y="-226" width="58" height="8" fill="#30ba78" />
+<circle cx="0" cy="-256" r="7.5" fill="#ffffff" />
+</g>
+</svg>

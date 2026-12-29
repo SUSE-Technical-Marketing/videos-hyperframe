@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 70">
+<!-- Soft snowy ground band across the full 1920 px width. Origin = left edge on the ground line. White; the film sets the opacity (about 0.09 on dark pine). -->
+<path d="M0 6 C300 -8 520 8 800 0 S1300 -8 1560 -4 S1800 -6 1920 -2 L1920 68 L0 68 Z" fill="#ffffff"/>
+</svg>

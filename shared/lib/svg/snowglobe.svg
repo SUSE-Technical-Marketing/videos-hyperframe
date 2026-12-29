@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 470">
+<!-- A snow globe, glass r 190 with a base. Origin = centre of the glass. Draw it over the character so it looks like it is inside. ids: glass.
+     The film places the helper (or anything) at the origin before this part. -->
+<path d="M-120 168 L-150 250 Q-150 268 -132 268 L132 268 Q150 268 150 250 L120 168 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" />
+<circle id="glass" r="190" fill="#90ebcd" fill-opacity="0.07" stroke="#90ebcd" stroke-width="4" />
+<path d="M-140 -92 A160 160 0 0 1 -60 -150" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round" />
+<g fill="#ffffff" fill-opacity="0.8"><circle cx="-120" cy="-40" r="3.5" /><circle cx="-80" cy="90" r="3" /><circle cx="-30" cy="-120" r="3" /><circle cx="70" cy="-100" r="3.5" /><circle cx="130" cy="20" r="3" /><circle cx="90" cy="110" r="3.5" /><circle cx="20" cy="140" r="3" /><circle cx="-130" cy="70" r="3" /></g>
+</svg>

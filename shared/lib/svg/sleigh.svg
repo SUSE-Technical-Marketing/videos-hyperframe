@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310">
+<!-- Santa's sleigh. Local coordinates, 700 wide. class=sf marks fills that can be tweened; #sack-o is a hidden highlight outline over the sack. -->
+<path class="sf" d="M14 150 Q-6 78 44 40 Q72 24 100 40 Q150 76 130 150 Z" fill="#01564a" stroke="#90ebcd" stroke-width="5" stroke-linejoin="round"/>
+<rect x="38" y="32" width="68" height="16" rx="8" fill="#90ebcd"/>
+<path id="sack-o" d="M14 150 Q-6 78 44 40 Q72 24 100 40 Q150 76 130 150 Z" fill="none" stroke="#fe7c3f" stroke-width="9" stroke-linejoin="round" opacity="0"/>
+<path d="M150 255 L150 300 M440 255 L440 300" fill="none" stroke="#90ebcd" stroke-width="8" stroke-linecap="round"/>
+<path d="M20 300 L560 300 C650 300 690 270 684 205 M20 300 C-6 300 -10 268 14 262" fill="none" stroke="#90ebcd" stroke-width="10" stroke-linecap="round"/>
+<path class="sf" d="M36 130 Q36 100 66 100 Q96 100 96 130 L96 150 L540 150 Q650 150 684 90 L700 92 Q706 100 700 112 Q660 255 530 255 L140 255 Q36 255 36 160 Z" fill="#01564a" stroke="#90ebcd" stroke-width="5" stroke-linejoin="round"/>
+<rect class="sf" x="250" y="100" width="120" height="56" rx="16" fill="#01564a" stroke="#90ebcd" stroke-width="5"/>
+<rect class="sf" x="470" y="90" width="76" height="62" rx="12" fill="#01564a" stroke="#90ebcd" stroke-width="5"/>
+<path d="M640 150 L640 40" fill="none" stroke="#90ebcd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="640" cy="30" r="11" fill="#90ebcd"/>
+</svg>

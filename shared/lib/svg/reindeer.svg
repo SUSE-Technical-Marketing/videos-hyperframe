@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 -38 76 76">
+<!-- Reindeer headshot, same construction as Santa (disc r36, origin = centre). ids: eyes, eyes-closed (hidden), mouth (hidden, open mouth), nose, nose-glow.
+     Nose and glow are green by default; the film recolours them. -->
+<circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+<path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+<g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-9 -14 L-14 -27 M-12 -21 L-21 -24 M-14 -27 L-13 -33" />
+<path d="M9 -14 L14 -27 M12 -21 L21 -24 M14 -27 L13 -33" />
+</g>
+<ellipse cx="-17" cy="-8" rx="6.5" ry="3.4" transform="rotate(-28 -17 -8)" fill="#90ebcd" />
+<ellipse cx="17" cy="-8" rx="6.5" ry="3.4" transform="rotate(28 17 -8)" fill="#90ebcd" />
+<path d="M-14 -12 C-14 -17 14 -17 14 -12 L11 12 C9 22 -9 22 -11 12 Z" fill="#90ebcd" />
+<g id="eyes"><circle cx="-6" cy="-4" r="2.1" fill="#0c322c" /><circle cx="6" cy="-4" r="2.1" fill="#0c322c" /></g>
+<g id="eyes-closed" opacity="0" fill="none" stroke="#0c322c" stroke-width="1.8" stroke-linecap="round"><path d="M-8.5 -4 Q-6 -1.6 -3.5 -4" /><path d="M3.5 -4 Q6 -1.6 8.5 -4" /></g>
+<ellipse id="mouth" cx="0" cy="17.5" rx="4" ry="3" fill="#0c322c" opacity="0" />
+<circle id="nose-glow" cx="0" cy="11" r="9.5" fill="#30ba78" opacity="0.35" />
+<circle id="nose" cx="0" cy="11" r="5.4" fill="#30ba78" />
+</svg>

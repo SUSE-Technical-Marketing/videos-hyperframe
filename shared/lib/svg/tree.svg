@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -720 480 740">
+<!-- Christmas tree with a star and 15 lights. Origin = tree axis on the ground line (trunk base). Ids: star, star-glow, lc0..lc14 (bulbs), lg0..lg14 (glows, start at opacity 0). Light timing and twinkle belong to the film. -->
+<rect x="-24" y="-62" width="48" height="62" rx="8" fill="#01564a" />
+<path d="M0 -652 L130 -452 L-130 -452 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+<path d="M0 -542 L175 -292 L-175 -292 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+<path d="M0 -412 L215 -52 L-215 -52 Z" fill="#025937" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" />
+<circle id="star-glow" cx="0" cy="-660" r="62" fill="#90ebcd" opacity="0" />
+<path id="star" d="M0 -704 L14 -676 L45 -672 L22 -651 L28 -620 L0 -635 L-28 -620 L-22 -651 L-45 -672 L-14 -676 Z" fill="#90ebcd" stroke="#0c322c" stroke-width="3" stroke-linejoin="round" opacity="0.35" />
+<g><circle id="lg0" cx="0" cy="-592" r="17" fill="#90ebcd" opacity="0"/><circle id="lc0" cx="0" cy="-592" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg1" cx="-28" cy="-512" r="17" fill="#90ebcd" opacity="0"/><circle id="lc1" cx="-28" cy="-512" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg2" cx="30" cy="-492" r="17" fill="#90ebcd" opacity="0"/><circle id="lc2" cx="30" cy="-492" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg3" cx="-30" cy="-432" r="17" fill="#90ebcd" opacity="0"/><circle id="lc3" cx="-30" cy="-432" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg4" cx="40" cy="-412" r="17" fill="#90ebcd" opacity="0"/><circle id="lc4" cx="40" cy="-412" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg5" cx="-70" cy="-332" r="17" fill="#90ebcd" opacity="0"/><circle id="lc5" cx="-70" cy="-332" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg6" cx="0" cy="-352" r="17" fill="#90ebcd" opacity="0"/><circle id="lc6" cx="0" cy="-352" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg7" cx="70" cy="-322" r="17" fill="#90ebcd" opacity="0"/><circle id="lc7" cx="70" cy="-322" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg8" cx="-90" cy="-252" r="17" fill="#90ebcd" opacity="0"/><circle id="lc8" cx="-90" cy="-252" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg9" cx="0" cy="-232" r="17" fill="#90ebcd" opacity="0"/><circle id="lc9" cx="0" cy="-232" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg10" cx="90" cy="-252" r="17" fill="#90ebcd" opacity="0"/><circle id="lc10" cx="90" cy="-252" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg11" cx="-150" cy="-132" r="17" fill="#90ebcd" opacity="0"/><circle id="lc11" cx="-150" cy="-132" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg12" cx="-50" cy="-112" r="17" fill="#90ebcd" opacity="0"/><circle id="lc12" cx="-50" cy="-112" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg13" cx="50" cy="-122" r="17" fill="#90ebcd" opacity="0"/><circle id="lc13" cx="50" cy="-122" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+<g><circle id="lg14" cx="150" cy="-132" r="17" fill="#90ebcd" opacity="0"/><circle id="lc14" cx="150" cy="-132" r="8" fill="#01564a" stroke="#0c322c" stroke-width="2"/></g>
+</svg>

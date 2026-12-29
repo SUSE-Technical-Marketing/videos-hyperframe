@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -212 240 214">
+<!-- A workshop on a cloud (cloud-hosted cluster). Origin = bottom centre of the cloud. 240 x 210. Same ids as depot.svg:
+     roof, body, lamp (status light), l0 l1 l2 (packing-list lines, width 40 = complete). -->
+<path d="M-108 0 C-134 0 -134 -36 -108 -40 C-112 -70 -74 -76 -58 -54 C-48 -84 2 -86 10 -56 C28 -78 68 -66 64 -40 C98 -44 114 -2 84 0 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" />
+<rect x="-24" y="-168" width="22" height="44" rx="4" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<rect id="body" x="-76" y="-130" width="152" height="82" rx="12" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<path id="roof" d="M-92 -126 L0 -204 L92 -126 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" />
+<circle id="lamp" cx="-40" cy="-86" r="17" fill="#bababa" />
+<rect x="8" y="-116" width="56" height="52" rx="7" fill="#0c322c" stroke="#90ebcd" stroke-width="2" />
+<rect id="l0" x="16" y="-106" width="40" height="7" rx="3.5" fill="#bababa" />
+<rect id="l1" x="16" y="-92" width="40" height="7" rx="3.5" fill="#bababa" />
+<rect id="l2" x="16" y="-78" width="40" height="7" rx="3.5" fill="#bababa" />
+</svg>

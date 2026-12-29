@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -205 160 210">
+<!-- Pantry jar, 150 wide and 200 tall. Origin = bottom centre (it stands on a shelf). Ids: lid, body (class jf: fills a film can tween), label (blank plate; the film adds the text, 26 px mono, baseline y -86). -->
+<rect id="lid" x="-48" y="-200" width="96" height="30" rx="10" fill="#90ebcd" />
+<path id="body" class="jf" d="M-60 -172 L60 -172 Q75 -172 75 -150 L75 -20 Q75 0 55 0 L-55 0 Q-75 0 -75 -20 L-75 -150 Q-75 -172 -60 -172 Z" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<rect id="label" x="-58" y="-128" width="116" height="66" rx="10" fill="#025937" />
+</svg>

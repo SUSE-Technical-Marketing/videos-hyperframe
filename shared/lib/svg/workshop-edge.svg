@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -198 200 200">
+<!-- Edge workshop: a small hut on skids with a satellite dish fixed to the roof. Origin = bottom centre (skid bottom). 200 x 198.
+     ids as workshop-site: body, roof, lamp, l0 l1 l2 (list lines, width 40). -->
+<path d="M-96 -16 C-96 -3 -90 0 -78 0 L78 0 C90 0 96 -3 96 -16" fill="none" stroke="#90ebcd" stroke-width="5" stroke-linecap="round" />
+<rect x="-56" y="-12" width="10" height="12" fill="#90ebcd" /><rect x="46" y="-12" width="10" height="12" fill="#90ebcd" />
+<rect id="body" x="-72" y="-106" width="144" height="94" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="3" />
+<path id="roof" d="M-86 -102 L0 -154 L86 -102 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" />
+<path d="M34 -128 L34 -160" stroke="#90ebcd" stroke-width="5" stroke-linecap="round" />
+<ellipse cx="34" cy="-172" rx="26" ry="11" transform="rotate(-30 34 -172)" fill="#025937" stroke="#90ebcd" stroke-width="3" />
+<path d="M34 -172 L52 -190" stroke="#90ebcd" stroke-width="3" stroke-linecap="round" /><circle cx="53" cy="-191" r="4.5" fill="#90ebcd" />
+<circle id="lamp" cx="-34" cy="-58" r="18" fill="#bababa" />
+<rect x="6" y="-90" width="56" height="58" rx="7" fill="#0c322c" stroke="#90ebcd" stroke-width="2" />
+<rect id="l0" x="14" y="-80" width="40" height="7" rx="3.5" fill="#bababa" />
+<rect id="l1" x="14" y="-65" width="40" height="7" rx="3.5" fill="#bababa" />
+<rect id="l2" x="14" y="-50" width="40" height="7" rx="3.5" fill="#bababa" />
+</svg>

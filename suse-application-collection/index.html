@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Truly sovereign delivery</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "SUSE"; src: url("assets/fonts/SUSE-wght.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: "SUSE Mono"; src: url("assets/fonts/SUSEMono-wght.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+      :root {
+        --pine: #0c322c; --jungle: #30ba78; --jungle2: #025937; --pine2: #01564a;
+        --mint: #90ebcd; --persimmon: #fe7c3f; --fog6: #bababa; --white: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--pine); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--pine); font-family: "SUSE", system-ui, sans-serif; color: var(--white); text-align: left; }
+      .clip { position: absolute; inset: 0; }
+      .mono { font-family: "SUSE Mono", ui-monospace, monospace; font-size: 0.92em; font-weight: 500; }
+      .block { position: absolute; left: 72px; display: block; }
+      .line { display: block; }
+      .svg-full { position: absolute; left: 0; top: 0; display: block; }
+      .logo { position: absolute; left: 1488px; top: 35px; width: 400px; height: 133px; display: block; }
+      .logo-ac { position: absolute; left: 1558px; top: 42px; width: 290px; height: 117.4px; display: block; }
+      .dateline { font-family: "SUSE Mono", ui-monospace, monospace; font-size: 40px; font-weight: 500; color: var(--mint); }
+      .h-xl { font-size: 72px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+      .h-lg { font-size: 62px; font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
+      .step-label { top: 80px; width: 1400px; font-size: 56px; font-weight: 500; line-height: 1.15; color: var(--fog6); }
+      .card { display: block; width: 780px; padding: 40px 46px 46px; border-radius: 24px; background: var(--jungle2); box-shadow: 0 26px 60px rgba(0,0,0,.32), 0 4px 12px rgba(0,0,0,.18); }
+      .cardbox { position: absolute; left: 72px; top: 290px; width: 880px; }
+      .bubble { position: absolute; left: 186px; top: 196px; width: 766px; padding: 22px 34px 26px; border-radius: 32px; background: var(--pine2); border: 4px solid var(--mint); font-size: 40px; font-weight: 500; line-height: 1.28; color: var(--white); text-wrap: balance; }
+      .bubble::before { content: ""; position: absolute; left: -17px; top: 44px; width: 26px; height: 26px; background: var(--pine2); border-left: 4px solid var(--mint); border-bottom: 4px solid var(--mint); transform: rotate(45deg); }
+      .bubble-tail::after { content: ""; position: absolute; left: 150px; bottom: -56px; width: 0; height: 0; border-left: 26px solid transparent; border-right: 26px solid transparent; border-top: 58px solid var(--jungle2); }
+      .card-close { margin-top: 24px; padding-top: 24px; border-top: 2px solid rgba(144, 235, 205, 0.45); font-size: 36px; font-weight: 500; line-height: 1.3; color: var(--mint); }
+      #s9-close { font-size: 48px; font-weight: 500; color: var(--white); border-top-color: rgba(255, 255, 255, 0.45); }
+      .card-lead { font-size: 40px; font-weight: 500; line-height: 1.3; margin-bottom: 28px; color: var(--white); }
+      .point { position: relative; display: block; padding-left: 36px; font-size: 40px; font-weight: 400; line-height: 1.3; }
+      .point + .point { margin-top: 26px; }
+      .point-mark { position: absolute; left: 0; top: 18px; width: 16px; height: 16px; border-radius: 3px; background: var(--mint); }
+      .hl { color: var(--persimmon); }
+      .tw-caret { display: inline-block; width: 0; height: 1em; position: relative; }
+      .tw-caret::after { content: ""; position: absolute; left: 3px; top: 0.1em; width: 4px; height: 0.85em; background: var(--mint); }
+      .term { position: absolute; left: 1030px; top: 250px; width: 800px; height: 210px; border-radius: 22px; background: var(--pine2); border: 4px solid var(--fog6); }
+      .term-bar { height: 52px; border-bottom: 3px solid var(--fog6); position: relative; }
+      .term-bar i { position: absolute; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--fog6); }
+      .term-body { padding: 22px 28px; font-size: 29px; line-height: 1.5; color: var(--white); }
+      .term-body .pr { color: var(--mint); }
+      .end-h { font-size: 116px; font-weight: 500; line-height: 1.04; letter-spacing: -0.015em; }
+      .end-sub { font-size: 52px; font-weight: 400; line-height: 1.22; color: var(--mint); }
+      .end-small { font-size: 38px; font-weight: 400; color: var(--fog6); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="157" data-width="1920" data-height="1080">
+
+      <!-- Music: SUSE brand-library track (assets/406_full_progress-and-innovation_0165.wav, 165.8 s, ignored by git, never commit). Plays from 0 and is cut at 157 s with a 5 s fade-out; volume 0.45 gives a mean of about -18 dB for the silent-of-voice copy. Its structure (quiet intro to about 20 s, build 20-70 s, breakdown about 70-90 s, build 90-140 s, outro) lines up with the film. With a voiceover, drop the volume to about 0.18 (see ../CLAUDE.md "Sound"). -->
+      <audio id="music" src="assets/406_full_progress-and-innovation_0165.wav" data-start="0" data-duration="157" data-track-index="20" data-volume="0.45" data-fade-in="2" data-fade-out="5"></audio>
+
+      <!-- shared drawing parts -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <g id="crate-body">
+            <rect x="-100" y="-70" width="200" height="140" rx="16" fill="#01564a" stroke="#bababa" stroke-width="5" />
+            <rect x="-100" y="-70" width="200" height="38" rx="16" fill="#025937" stroke="#bababa" stroke-width="5" />
+            <rect x="-28" y="-56" width="56" height="9" rx="4.5" fill="#0c322c" />
+            <rect x="-62" y="-12" width="124" height="46" rx="9" fill="#0c322c" stroke="#90ebcd" stroke-width="3" />
+          </g>
+          <g id="icon-check"><path d="M-10 0 L-3 8 L11 -9" fill="none" stroke="#90ebcd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g id="icon-server">
+            <rect x="-24" y="-32" width="48" height="64" rx="8" fill="#0c322c" stroke="#90ebcd" stroke-width="3.5" />
+            <line x1="-14" y1="-16" x2="14" y2="-16" stroke="#90ebcd" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#90ebcd" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="-12" cy="17" r="3.5" fill="#30ba78" /><circle cx="-2" cy="17" r="3.5" fill="#30ba78" />
+          </g>
+          <g id="icon-person">
+            <circle cx="0" cy="-16" r="10" fill="#90ebcd" />
+            <path d="M-17 18 C-17 -2 17 -2 17 18 Z" fill="#30ba78" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- persistent: the European perimeter, scene 4 only (36-48 s) -->
+      <section id="frame-clip" class="clip" data-start="36" data-duration="12" data-track-index="2">
+        <svg id="frame-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="fw" opacity="0">
+            <rect id="frame-rect" x="1000" y="205" width="848" height="815" rx="36" fill="none" stroke="#30ba78" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round" />
+            <text id="frame-label" x="1812" y="998" text-anchor="end" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Europe</text>
+          </g>
+        </svg>
+      </section>
+
+      <section id="scan-clip" class="clip" data-start="72" data-duration="26" data-track-index="2">
+        <svg id="scan-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="sc-eclip"><rect x="1030" y="790" width="800" height="76" /></clipPath><clipPath id="sc-tclip"><rect x="1034" y="726" width="792" height="62" rx="10" /></clipPath>
+            <pattern id="sc-perf" x="0" y="726" width="36" height="62" patternUnits="userSpaceOnUse"><rect x="12" y="4" width="12" height="8" rx="3" fill="#bababa" opacity="0.5" /><rect x="12" y="50" width="12" height="8" rx="3" fill="#bababa" opacity="0.5" /></pattern></defs>
+          <text id="sc-role" x="1030" y="288" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">SUSE</text>
+          <g id="sc-tape" opacity="0" data-layout-allow-overflow>
+            <rect x="1030" y="722" width="800" height="70" rx="14" fill="#0c322c" stroke="#bababa" stroke-width="3" />
+            <g clip-path="url(#sc-tclip)"><rect id="sc-perfr" x="1034" y="726" width="792" height="62" fill="url(#sc-perf)" /><g id="sc-tc0" transform="translate(1424 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th0" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt0" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Mon</text><g id="sc-tk0" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc1" transform="translate(1554 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th1" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt1" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Tue</text><g id="sc-tk1" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc2" transform="translate(1684 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th2" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt2" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Wed</text><g id="sc-tk2" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc3" transform="translate(1814 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th3" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt3" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Thu</text><g id="sc-tk3" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc4" transform="translate(1944 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th4" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt4" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Fri</text><g id="sc-tk4" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc5" transform="translate(2074 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th5" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt5" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Sat</text><g id="sc-tk5" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g id="sc-tc6" transform="translate(2204 757)"><rect x="-56" y="-24" width="112" height="48" rx="10" fill="#01564a" stroke="#90ebcd" stroke-width="2.5" /><rect id="sc-th6" x="-56" y="-24" width="112" height="48" rx="10" fill="#30ba78" opacity="0" /><text id="sc-tt6" x="-12" y="10" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Sun</text><g id="sc-tk6" opacity="0" transform="translate(34 0)"><circle r="14" fill="#30ba78" /><path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#0c322c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g></g>
+            <g clip-path="url(#sc-eclip)"><g id="sc-ev0" transform="translate(1424 826)" opacity="0"><path d="M-9 -23 L0 -34 L9 -23 Z" fill="#30ba78" /><rect x="-112" y="-23" width="224" height="46" rx="23" fill="#30ba78" /><text x="0" y="10" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">v2 published</text></g><g id="sc-ev1" transform="translate(1424 826)" opacity="0"><path d="M-9 -23 L0 -34 L9 -23 Z" fill="#30ba78" /><rect x="-112" y="-23" width="224" height="46" rx="23" fill="#30ba78" /><text x="0" y="10" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">v3 published</text></g></g>
+          </g>
+          <g id="sc-world" data-layout-allow-overflow transform="translate(1424 590) scale(0.5) translate(-1424 -540)">
+            <g id="sc-nb"><g transform="translate(896 120)"><g id="sc-nc0" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><g id="sn0_0" opacity="0" transform="translate(-170 -119)"><circle r="17" fill="#fe7c3f" /></g><g id="sn0_1" opacity="0" transform="translate(182 10)"><circle r="17" fill="#fe7c3f" /></g><g id="sn0_2" opacity="0" transform="translate(-49 119)"><circle r="17" fill="#fe7c3f" /></g></g></g><g transform="translate(1424 120)"><g id="sc-nc1" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><g id="sn1_0" opacity="0" transform="translate(170 -119)"><circle r="17" fill="#fe7c3f" /></g><g id="sn1_1" opacity="0" transform="translate(-182 0)"><circle r="17" fill="#fe7c3f" /></g><g id="sn1_2" opacity="0" transform="translate(134 119)"><circle r="17" fill="#fe7c3f" /></g></g></g><g transform="translate(1952 120)"><g id="sc-nc2" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><g id="sn2_0" opacity="0" transform="translate(0 -119)"><circle r="17" fill="#fe7c3f" /></g><g id="sn2_1" opacity="0" transform="translate(-134 119)"><circle r="17" fill="#fe7c3f" /></g></g></g><g transform="translate(896 540)"><g id="sc-nc3" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><g id="sn3_0" opacity="0" transform="translate(-182 0)"><circle r="17" fill="#fe7c3f" /></g><g id="sn3_1" opacity="0" transform="translate(0 119)"><circle r="17" fill="#fe7c3f" /></g><g id="sn3_2" opacity="0" transform="translate(170 -119)"><circle r="17" fill="#fe7c3f" /></g></g></g><g transform="translate(1952 540)"><g id="sc-nc4" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><g id="sn4_0" opacity="0" transform="translate(-170 -119)"><circle r="17" fill="#fe7c3f" /></g><g id="sn4_1" opacity="0" transform="translate(134 119)"><circle r="17" fill="#fe7c3f" /></g></g></g></g>
+            <g transform="translate(1424 540)"><g id="sc-crate" opacity="0"><g transform="scale(1.7)"><use href="#crate-body" /></g><text id="sc-vt1" x="0" y="29" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" data-layout-allow-overlap data-layout-ignore opacity="1">v1</text><text id="sc-vt2" x="0" y="29" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" data-layout-allow-overlap opacity="0">v2</text><text id="sc-vt3" x="0" y="29" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" data-layout-allow-overlap opacity="0">v3</text><text id="sc-vt4" x="0" y="29" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" data-layout-allow-overlap opacity="0">v4</text></g></g>
+            <g transform="translate(1254 421)"><g id="sc-d0" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg0" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1594 421)"><g id="sc-d1" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg1" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1242 540)"><g id="sc-d2" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg2" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1606 552)"><g id="sc-d3" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg3" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1375 659)"><g id="sc-d4" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg4" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1558 659)"><g id="sc-d5" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg5" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1290 659)"><g id="sc-d6" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg6" r="17" fill="#bababa" opacity="0" /></g></g><g transform="translate(1424 421)"><g id="sc-d7" opacity="0"><circle r="17" fill="#fe7c3f" /><circle id="sc-dg7" r="17" fill="#bababa" opacity="0" /></g></g>
+          </g>
+          <path id="sc-vl" d="M1598 540 H1636" fill="none" stroke="#90ebcd" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" opacity="0" />
+          <g transform="translate(1712 540)"><g id="sc-vex" opacity="0">
+            <path d="M-70 -90 H40 L70 -60 V90 H-70 Z" fill="#01564a" stroke="#bababa" stroke-width="4" stroke-linejoin="round" />
+            <path d="M40 -90 V-60 H70" fill="none" stroke="#bababa" stroke-width="4" stroke-linejoin="round" />
+            <rect x="-48" y="-72" width="60" height="9" rx="4.5" fill="#90ebcd" />
+            <g id="sc-vr0" opacity="0"><circle cx="-40" cy="-14" r="10" fill="#30ba78" /><path d="M-45 -14 L-41 -10 L-34 -18" fill="none" stroke="#0c322c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="-18" y="-18" width="56" height="8" rx="4" fill="#bababa" opacity="0.7" /></g><g id="sc-vr1" opacity="0"><circle cx="-40" cy="24" r="10" fill="#30ba78" /><path d="M-45 24 L-41 28 L-34 20" fill="none" stroke="#0c322c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="-18" y="20" width="56" height="8" rx="4" fill="#bababa" opacity="0.7" /></g><g id="sc-vr2" opacity="0"><g id="sc-vm2p"><circle cx="-40" cy="62" r="10" fill="#fe7c3f" /></g><g id="sc-vm2g" opacity="0"><circle cx="-40" cy="62" r="10" fill="#30ba78" /><path d="M-45 62 L-41 66 L-34 58" fill="none" stroke="#0c322c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g><rect x="-18" y="58" width="56" height="8" rx="4" fill="#bababa" opacity="0.7" /></g>
+            <text x="0" y="132" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">OpenVEX</text>
+          </g></g>
+          <rect id="sc-beam" x="1250" y="300" width="26" height="380" rx="13" fill="#90ebcd" opacity="0" />
+          <g transform="translate(1594 421)"><g id="sc-ok" opacity="0"><circle r="42" fill="#30ba78" stroke="#ffffff" stroke-width="5" /><path d="M-17 0 L-6 13 L18 -14" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+          <g transform="translate(1299 721)"><g id="sc-chip0" opacity="0"><rect x="-118" y="-24" width="236" height="48" rx="24" fill="#30ba78" /><text x="0" y="9" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">not exploitable</text></g></g>
+          <g transform="translate(1549 721)"><g id="sc-chip1" opacity="0"><rect x="-118" y="-24" width="236" height="48" rx="24" fill="#30ba78" /><text x="0" y="9" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">not exploitable</text></g></g>
+          <g transform="translate(1424 350)"><g id="sc-chip2" opacity="0"><rect x="-95" y="-24" width="190" height="48" rx="24" fill="#47190d" stroke="#fe7c3f" stroke-width="3" /><text x="0" y="9" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#fe7c3f">exploitable</text></g></g>
+          <g transform="translate(1424 294)"><g id="sc-kev" opacity="0"><rect x="-190" y="-24" width="380" height="48" rx="24" fill="#01564a" stroke="#90ebcd" stroke-width="3" /><text x="0" y="9" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">KEV: not known exploited</text></g></g>
+          <text id="sc-cap1" x="1424" y="855" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">VEX: present, but not exploitable</text>
+          <text id="sc-cap2" x="1424" y="900" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">fixed in the next rebuild</text>
+        </svg>
+      </section>
+
+      <section id="cluster-clip" class="clip" data-start="124" data-duration="11" data-track-index="2">
+        <svg id="cluster-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="g11" data-layout-allow-overflow><g transform="translate(1640 480) scale(1.55)"><g id="cl-c" opacity="0"><rect x="-100" y="-75" width="200" height="150" rx="18" fill="none" stroke="#008878" stroke-width="4" stroke-dasharray="14 10" /><rect x="-83" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-83" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="-53" width="46" height="46" rx="9" fill="none" stroke="#008878" stroke-width="3" stroke-dasharray="6 6" /><g id="cl-land" opacity="0"><rect x="-23" y="-53" width="46" height="46" rx="9" fill="#30ba78" /><path d="M-11 -29 L-3 -21 L12 -38" fill="none" stroke="#0c322c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g><line id="gt-line" x1="1420" y1="330" x2="1420" y2="640" stroke="#90ebcd" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" opacity="0" /><g transform="translate(1420 480)"><g id="gt-badge" opacity="0"><circle r="54" fill="#025937" stroke="#ffffff" stroke-width="5" /><g transform="translate(-37 -37) scale(0.62)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14 L96 27 V57 C96 81 80 97 60 106 C40 97 24 81 24 57 V27 Z" /><path d="M44 60 L56 72 L78 48" stroke="#90ebcd" /></g><circle id="gt-ok" r="66" fill="none" stroke="#90ebcd" stroke-width="8" opacity="0" /><circle id="gt-bad" r="66" fill="none" stroke="#fe7c3f" stroke-width="8" opacity="0" /></g></g><g transform="translate(1060 433.5)"><g id="ip0" opacity="0"><rect x="-35" y="-35" width="70" height="70" rx="14" fill="#025937" stroke="#90ebcd" stroke-width="4" stroke-dasharray="10 7" /><rect x="-70.0" y="-96" width="140" height="40" rx="20" fill="#025937" stroke="#90ebcd" stroke-width="2.5" /><text x="0" y="-67" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">signed</text></g></g><g transform="translate(1060 480)"><g id="ip1" opacity="0"><rect x="-35" y="-35" width="70" height="70" rx="14" fill="#fe7c3f" /><rect x="-86.0" y="-96" width="172" height="40" rx="20" fill="#47190d" stroke="#fe7c3f" stroke-width="2.5" /><text x="0" y="-67" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">unsigned</text><g id="ipx1" opacity="0"><path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="#0c322c" stroke-width="8" stroke-linecap="round" /></g></g></g><g transform="translate(1060 480)"><g id="ip2" opacity="0"><rect x="-35" y="-35" width="70" height="70" rx="14" fill="#47190d" stroke="#fe7c3f" stroke-width="4" stroke-dasharray="10 7" /><rect x="-103.0" y="-96" width="206" height="40" rx="20" fill="#47190d" stroke="#fe7c3f" stroke-width="2.5" /><text x="0" y="-67" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">privileged</text><g id="ipx2" opacity="0"><path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="#fe7c3f" stroke-width="8" stroke-linecap="round" /></g></g></g><text id="gt-rej" x="1420" y="690" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f" opacity="0">denied before it runs</text></g>
+        </svg>
+      </section>
+
+      <section id="s1" class="clip" data-start="0" data-duration="12" data-track-index="1">
+        <svg id="s1-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="930" width="1920" height="150" fill="#01564a" opacity="0.45" />
+          <line x1="0" y1="930" x2="1920" y2="930" stroke="#bababa" stroke-width="3" opacity="0.6" />
+          <g id="s1-building" opacity="0">
+            <rect x="1180" y="300" width="620" height="630" rx="26" fill="#01564a" />
+            <rect x="1160" y="280" width="660" height="36" rx="14" fill="#025937" />
+            <rect x="1220" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w0" x="1220" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1360" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w1" x="1360" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1500" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w2" x="1500" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1640" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w3" x="1640" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1220" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w4" x="1220" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1360" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w5" x="1360" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1500" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w6" x="1500" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1640" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w7" x="1640" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1220" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w8" x="1220" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1360" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w9" x="1360" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1500" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w10" x="1500" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1640" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s1-lit" id="s1-w11" x="1640" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" />
+            <rect x="1405" y="690" width="150" height="240" rx="14" fill="#0c322c" stroke="#90ebcd" stroke-width="4" />
+            <line x1="1480" y1="692" x2="1480" y2="928" stroke="#90ebcd" stroke-width="3" opacity="0.7" />
+          </g>
+          <g id="s1-sue" opacity="0" transform="translate(0 930) scale(0.78)">
+            <g id="s1-armb" transform="translate(0 -176) rotate(0)"><path d="M-7 0 H7 L6 58 H-6 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><circle cx="0" cy="65" r="8" fill="#90ebcd" /></g>
+            <g id="s1-legl" transform="translate(-8 -92) rotate(0)"><path d="M-11 0 H11 L9 76 H-9 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><path d="M-9 76 H9 L9 84 Q24 84 26 90 V92 H-9 Z" fill="#ffffff" /></g>
+            <g id="s1-legr" transform="translate(8 -92) rotate(0)"><path d="M-11 0 H11 L9 76 H-9 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><path d="M-9 76 H9 L9 84 Q24 84 26 90 V92 H-9 Z" fill="#ffffff" /></g>
+            <path d="M-30 -168 Q-30 -184 -15 -184 H15 Q30 -184 30 -168 L27 -92 H-27 Z" fill="#30ba78" />
+            <path d="M-11 -184 L0 -148 L11 -184 Z" fill="#ffffff" />
+            <path d="M-11 -184 L-2 -120 M11 -184 L2 -120" stroke="#025937" stroke-width="3" stroke-linecap="round" fill="none" />
+            <line x1="18" y1="-182" x2="-34" y2="-128" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+            <rect x="-58" y="-134" width="44" height="40" rx="9" fill="#025937" stroke="#ffffff" stroke-width="4" />
+            <rect x="-6" y="-200" width="12" height="18" rx="5" fill="#90ebcd" />
+            <ellipse cx="0" cy="-219" rx="21" ry="24" fill="#90ebcd" />
+            <path d="M-26 -214 C-30 -254 30 -254 26 -214 L27 -190 Q22 -184 17 -190 L17 -226 Q2 -236 -16 -222 L-17 -190 Q-22 -184 -27 -190 Z" fill="#ffffff" />
+            <circle cx="-6" cy="-217" r="2.4" fill="#0c322c" /><circle cx="6" cy="-217" r="2.4" fill="#0c322c" /><path d="M-5 -206.5 Q0 -202 5 -206.5" fill="none" stroke="#0c322c" stroke-width="2.4" stroke-linecap="round" />
+            <g id="s1-armr" transform="translate(0 -176) rotate(0)"><path d="M-7 0 H7 L6 58 H-6 Z" fill="#30ba78" stroke="#025937" stroke-width="3" stroke-linejoin="round" /><circle cx="0" cy="65" r="8" fill="#90ebcd" /></g>
+          </g>
+        </svg>
+        <div class="block dateline" id="s1-date" style="top: 236px">Monday, 08:47</div>
+        <div class="block h-xl" id="s1-h" style="top: 296px; width: 960px">I’m Sue.</div>
+        <div class="block h-lg" id="s1-l2" style="top: 392px; width: 960px">I run the platform for a large European insurer.</div>
+        <div class="card cardbox " id="s1-card" style="top: 566px">
+          <div class="point" id="s1-p1"><span class="point-mark"></span><span class="line">150 teams deploy on our <span class="hl">SUSE Rancher Prime</span> platform</span></div>
+          <div class="point" id="s1-p2"><span class="point-mark"></span><span class="line">Every image is my call</span></div>
+        </div>
+      </section>
+
+      <section id="s2" class="clip" data-hold data-start="12" data-duration="12" data-track-index="1">
+        <svg id="s2-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(248 800)"><g id="s2-sue" opacity="0"><g transform="scale(2.6)">
+            <circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+            <path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+            <path d="M-7 5.5 L0 18 L7 5.5 Z" fill="#ffffff" />
+            <rect x="-3.5" y="-3" width="7" height="12" rx="3" fill="#90ebcd" />
+            <ellipse cx="0" cy="-12" rx="12" ry="14" fill="#90ebcd" />
+            <path d="M-15 -10 C-18 -34 18 -34 15 -10 L16 3 Q12.5 6 10 3 L10 -17 Q1 -23 -9 -15 L-10 3 Q-12.5 6 -16 3 Z" fill="#ffffff" />
+            <circle cx="-4.2" cy="-10.5" r="1.4" fill="#0c322c" /><circle cx="4.2" cy="-10.5" r="1.4" fill="#0c322c" />
+            <path d="M-3.6 -4.2 Q0 -1.2 3.6 -4.2" fill="none" stroke="#0c322c" stroke-width="1.2" stroke-linecap="round" />
+          </g><text x="0" y="142" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Sue</text></g></g>
+          <g id="s2-ticket"><g transform="translate(0 -35)">
+            <rect x="1030" y="250" width="800" height="374" rx="22" fill="#01564a" stroke="#bababa" stroke-width="4" />
+            <circle cx="1064" cy="282" r="7" fill="#bababa" /><circle cx="1090" cy="282" r="7" fill="#bababa" /><circle cx="1116" cy="282" r="7" fill="#bababa" />
+            <text x="1150" y="291" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Inbox</text>
+            <g id="s2-prio">
+              <circle cx="1530" cy="281" r="17" fill="#fe7c3f" />
+              <path d="M1530 272 V283" stroke="#0c322c" stroke-width="4.5" stroke-linecap="round" fill="none" /><circle cx="1530" cy="290" r="2.8" fill="#0c322c" />
+              <text x="1558" y="291" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">High priority</text>
+            </g>
+            <line x1="1030" y1="312" x2="1830" y2="312" stroke="#bababa" stroke-width="3" />
+            <text x="1062" y="357" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">From:</text><text x="1220" y="357" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">CISO</text>
+            <text x="1062" y="397" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">To:</text><text x="1220" y="397" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Sue</text>
+            <text x="1062" y="437" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Subject:</text><text x="1220" y="438" font-family="SUSE, sans-serif" font-weight="500" font-size="32" fill="#ffffff">Container vulnerable to nginx2root</text>
+            <line x1="1062" y1="459" x2="1798" y2="459" stroke="#bababa" stroke-width="2" opacity="0.6" />
+            <text x="1062" y="515" font-family="SUSE, sans-serif" font-weight="400" font-size="32" fill="#bababa">A container vulnerable to nginx2root</text>
+            <text x="1062" y="559" font-family="SUSE, sans-serif" font-weight="400" font-size="32" fill="#bababa">(CVE-2026-123007) was found in production.</text>
+            <text x="1062" y="603" font-family="SUSE, sans-serif" font-weight="400" font-size="32" fill="#bababa">Are we exposed? Please check.</text>
+          </g></g>
+          <g id="s2-scan" opacity="0">
+            <rect x="1030" y="640" width="800" height="320" rx="22" fill="#01564a" stroke="#bababa" stroke-width="4" />
+            <circle cx="1064" cy="670" r="7" fill="#bababa" /><circle cx="1090" cy="670" r="7" fill="#bababa" /><circle cx="1116" cy="670" r="7" fill="#bababa" />
+            <text x="1150" y="679" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">scan: unknown nginx image</text>
+            <line x1="1030" y1="700" x2="1830" y2="700" stroke="#bababa" stroke-width="3" />
+            <rect x="1062" y="716" width="736" height="8" rx="4" fill="#bababa" opacity="0.3" />
+            <rect id="s2-prog" x="1062" y="716" width="0" height="8" rx="4" fill="#30ba78" />
+            <g id="s2-sr0" opacity="0"><circle cx="1075" cy="752" r="10" fill="#fe7c3f" /><text x="1100" y="762" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">critical RCE</text>
+              <rect x="1330" y="732" width="206" height="42" rx="21" fill="#47190d" stroke="#fe7c3f" stroke-width="3" /><text x="1433" y="762" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">nginx2root</text>
+              <text x="1556" y="762" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">CVE-2026-123007</text></g>
+            <g id="s2-sr1" opacity="0"><text x="1062" y="806" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">provenance</text><rect x="1600" y="786" width="22" height="28" rx="4" fill="none" stroke="#fe7c3f" stroke-width="3" stroke-dasharray="5 4" /><text x="1640" y="806" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">none</text></g>
+            <g id="s2-sr2" opacity="0"><text x="1062" y="850" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">SBOM</text><rect x="1600" y="830" width="22" height="28" rx="4" fill="none" stroke="#fe7c3f" stroke-width="3" stroke-dasharray="5 4" /><text x="1640" y="850" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">none</text></g>
+            <g id="s2-sr3" opacity="0"><text x="1062" y="894" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">scans</text><rect x="1600" y="874" width="22" height="28" rx="4" fill="none" stroke="#fe7c3f" stroke-width="3" stroke-dasharray="5 4" /><text x="1640" y="894" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">none</text></g>
+            <g id="s2-sr4" opacity="0"><text x="1062" y="938" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">signature</text><rect x="1600" y="918" width="22" height="28" rx="4" fill="none" stroke="#fe7c3f" stroke-width="3" stroke-dasharray="5 4" /><text x="1640" y="938" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f">none</text></g></g>
+          </g>
+        </svg>
+        <div class="block step-label" id="s2-h">This morning I found a mail from our CISO</div>
+        <div class="card cardbox bubble-tail" id="s2-card" style="top: 215px">
+          <div class="card-lead" id="s2-lead">An <span class="hl">untrusted</span> image means I cannot answer:</div>
+          <div class="point" id="s2-p1"><span class="point-mark"></span><span class="line">Who built it?</span></div>
+          <div class="point" id="s2-p2"><span class="point-mark"></span><span class="line">Where was it built?</span></div>
+          <div class="point" id="s2-p3"><span class="point-mark"></span><span class="line">What does it contain?</span></div>
+        </div>
+      </section>
+
+      <section id="s3" class="clip" data-start="24" data-duration="12" data-track-index="1">
+        <svg id="s3-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(248 800)"><g id="s3-sue" opacity="0"><g transform="scale(2.6)">
+            <circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+            <path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+            <path d="M-7 5.5 L0 18 L7 5.5 Z" fill="#ffffff" />
+            <rect x="-3.5" y="-3" width="7" height="12" rx="3" fill="#90ebcd" />
+            <ellipse cx="0" cy="-12" rx="12" ry="14" fill="#90ebcd" />
+            <path d="M-15 -10 C-18 -34 18 -34 15 -10 L16 3 Q12.5 6 10 3 L10 -17 Q1 -23 -9 -15 L-10 3 Q-12.5 6 -16 3 Z" fill="#ffffff" />
+            <circle cx="-4.2" cy="-10.5" r="1.4" fill="#0c322c" /><circle cx="4.2" cy="-10.5" r="1.4" fill="#0c322c" />
+            <path d="M-3.6 -4.2 Q0 -1.2 3.6 -4.2" fill="none" stroke="#0c322c" stroke-width="1.2" stroke-linecap="round" />
+          </g><text x="0" y="142" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Sue</text></g></g>
+          <g id="s3-planks" opacity="0">
+            <rect x="1050" y="674" width="760" height="10" rx="5" fill="#bababa" opacity="0.55" />
+            <rect x="1050" y="914" width="760" height="10" rx="5" fill="#bababa" opacity="0.55" />
+          </g>
+          <g transform="translate(1160 600)"><g id="s3-c0" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">NGINX</text></g></g><g transform="translate(1420 600)"><g id="s3-c1" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Prometheus</text></g></g><g transform="translate(1680 600)"><g id="s3-c2" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Argo CD</text></g></g><g transform="translate(1160 840)"><g id="s3-c3" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Redis</text></g></g><g transform="translate(1420 840)"><g id="s3-c4" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Istio</text></g></g><g transform="translate(1680 840)"><g id="s3-c5" opacity="0"><g transform="scale(0.92)"><use href="#crate-body" /><use href="#icon-check" transform="translate(0 11)" /></g><text x="0" y="112" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">Grafana</text></g></g>
+          <g id="s3-prime" opacity="0"><g transform="translate(0 -30)">
+            <rect x="1030" y="245" width="800" height="72" rx="20" fill="#025937" stroke="#ffffff" stroke-width="4" />
+            <text x="1062" y="293" font-family="SUSE, sans-serif" font-weight="500" font-size="34" fill="#ffffff">SUSE Rancher Prime</text>
+            <rect x="1560" y="261" width="240" height="40" rx="20" fill="#30ba78" /><text x="1680" y="291" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">our platform</text>
+          </g></g>
+          <g id="s3-ac" opacity="0"><g transform="translate(0 -30)">
+            <path d="M1070 317 V383 H1110" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="1110" y="347" width="720" height="72" rx="20" fill="#01564a" stroke="#90ebcd" stroke-width="4" />
+            <text x="1142" y="395" font-family="SUSE, sans-serif" font-weight="500" font-size="34" fill="#ffffff">SUSE Application Collection</text>
+            <rect x="1640" y="363" width="168" height="40" rx="20" fill="#30ba78" /><text x="1724" y="393" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">included</text>
+          </g></g>
+        </svg>
+        <div class="block step-label" id="s3-h">Trust starts at the source: <span class="hl">SUSE Application Collection</span></div>
+        <div class="card cardbox bubble-tail" id="s3-card" style="top: 215px; height: 374px; display: flex; flex-direction: column; justify-content: center">
+          <div class="point" id="s3-p1"><span class="point-mark"></span><span class="line">We already run <span class="hl">SUSE Rancher Prime</span></span></div>
+          <div class="point" id="s3-p2"><span class="point-mark"></span><span class="line">Containers and Helm charts, built and maintained by SUSE</span></div>
+          <div class="card-close" id="s3-close">Let me show you why I trust it in production.</div>
+        </div>
+      </section>
+
+      <section id="s4" class="clip" data-start="36" data-duration="12" data-track-index="1">
+        <svg id="s4-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="s4-map" opacity="0" transform="translate(1164 245)">
+            <path d="M205 260 L198 200 L236 160 L291 110 L322 60 L384 30 L446 10 L508 30 L484 70 L446 120 L409 120 L397 160 L353 190 L372 234 L360 244 L341 280 L310 320 L291 308 L275 250 L267 240 L236 270 Z" fill="#01564a" stroke="#90ebcd" stroke-width="4" stroke-linejoin="round" /><path d="M25 690 L21 654 L27 610 L22 570 L37 556 L114 562 L122 510 L105 484 L79 470 L78 458 L117 456 L114 436 L139 438 L156 412 L177 402 L186 390 L196 370 L223 362 L243 352 L243 320 L238 292 L268 276 L267 300 L258 330 L273 350 L310 350 L366 336 L397 326 L397 290 L428 290 L440 262 L484 240 L484 530 L490 598 L463 612 L439 614 L430 630 L434 666 L419 702 L405 694 L401 670 L391 644 L378 622 L377 594 L366 580 L341 562 L322 540 L314 526 L306 518 L289 524 L293 550 L308 562 L317 586 L335 592 L366 626 L347 634 L342 652 L335 672 L331 664 L334 630 L316 616 L291 600 L273 580 L263 556 L246 542 L229 554 L198 564 L176 568 L175 592 L143 620 L133 646 L128 678 L109 696 L82 696 L67 710 L58 696 L45 686 Z" fill="#01564a" stroke="#90ebcd" stroke-width="4" stroke-linejoin="round" /><path d="M66 428 L154 406 L157 374 L136 358 L118 330 L112 280 L93 258 L68 260 L62 300 L74 330 L99 340 L81 364 L77 398 L93 406 Z" fill="#01564a" stroke="#90ebcd" stroke-width="4" stroke-linejoin="round" /><path d="M12 396 L60 386 L62 350 L43 326 L12 350 Z" fill="#01564a" stroke="#90ebcd" stroke-width="4" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(1331 735)"><g id="s4-sv0" opacity="0"><use href="#icon-server" /></g></g><g transform="translate(1424 665)"><g id="s4-sv1" opacity="0"><use href="#icon-server" /></g></g><g transform="translate(1455 815)"><g id="s4-sv2" opacity="0"><use href="#icon-server" /></g></g><g transform="translate(1400 715)"><g id="s4-pp0" opacity="0"><use href="#icon-person" /></g></g><g transform="translate(1536 635)"><g id="s4-pp1" opacity="0"><use href="#icon-person" /></g></g><g transform="translate(1257 875)"><g id="s4-pp2" opacity="0"><use href="#icon-person" /></g></g>
+        </svg>
+        <div class="block step-label" id="s4-h">Truly sovereign: built in Europe</div>
+        <div class="card cardbox " id="s4-card">
+          <div class="point" id="s4-p1"><span class="point-mark"></span><span class="line">On European servers</span></div>
+          <div class="point" id="s4-p2"><span class="point-mark"></span><span class="line">By a European team</span></div>
+          <div class="point" id="s4-p3"><span class="point-mark"></span><span class="line">For customers everywhere</span></div>
+        </div>
+      </section>
+
+      <section id="s5" class="clip" data-start="48" data-duration="12" data-track-index="1">
+        <svg id="s5-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="s5-box" opacity="0">
+            <rect x="1030" y="330" width="530" height="550" rx="28" fill="none" stroke="#bababa" stroke-width="5" />
+            <rect x="1030" y="330" width="530" height="56" rx="28" fill="#025937" stroke="#bababa" stroke-width="5" />
+            <rect x="1230" y="350" width="130" height="14" rx="7" fill="#0c322c" />
+          </g>
+          <g id="s5-world">
+            <g id="s5-membrane" opacity="0"><circle cx="1295" cy="632" r="200" fill="#01564a" fill-opacity="0.55" stroke="#90ebcd" stroke-width="4" /></g>
+            <g transform="translate(1145 592)"><g id="s5-tile0" opacity="0"><polygon points="27.7,16.0 0.0,32.0 -27.7,16.0 -27.7,-16.0 -0.0,-32.0 27.7,-16.0" fill="#0c322c" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" /></g></g><g transform="translate(1177 530)"><g id="s5-tile1" opacity="0"><polygon points="27.7,16.0 0.0,32.0 -27.7,16.0 -27.7,-16.0 -0.0,-32.0 27.7,-16.0" fill="#0c322c" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" /></g></g><g transform="translate(1239 494)"><g id="s5-tile2" opacity="0"><polygon points="27.7,16.0 0.0,32.0 -27.7,16.0 -27.7,-16.0 -0.0,-32.0 27.7,-16.0" fill="#0c322c" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" /></g></g><g transform="translate(1143 660)"><g id="s5-tile3" opacity="0"><polygon points="27.7,16.0 0.0,32.0 -27.7,16.0 -27.7,-16.0 -0.0,-32.0 27.7,-16.0" fill="#0c322c" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" /></g></g><g transform="translate(1191 728)"><g id="s5-tile4" opacity="0"><polygon points="27.7,16.0 0.0,32.0 -27.7,16.0 -27.7,-16.0 -0.0,-32.0 27.7,-16.0" fill="#0c322c" stroke="#30ba78" stroke-width="4" stroke-linejoin="round" /></g></g>
+            <g transform="translate(1433 690)"><g id="s5-app" opacity="0"><rect x="-33" y="-33" width="66" height="66" rx="14" fill="#30ba78" /></g></g>
+            <g id="s5-nuc" opacity="0"><circle cx="1295" cy="632" r="95" fill="#025937" stroke="#ffffff" stroke-width="3.5" /></g>
+            <g id="s5-hx" opacity="0"><g transform="translate(1295 632) scale(0.4)">
+              <line id="s5-rg0" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg1" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg2" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg3" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg4" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg5" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg6" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg7" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg8" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg9" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg10" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg11" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg12" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg13" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg14" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg15" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /><line id="s5-rg16" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+              <path id="s5-st1" d="M0 0" fill="none" stroke="#30ba78" stroke-width="12" stroke-linecap="round" />
+              <path id="s5-st2" d="M0 0" fill="none" stroke="#90ebcd" stroke-width="12" stroke-linecap="round" />
+            </g></g>
+          </g>
+          <g id="s5-lg1" opacity="0"><g transform="translate(1590 530)"><path d="M-10 -16 C-10 -4 10 -4 10 8 C10 16 4 18 0 18 M10 -16 C10 -4 -10 -4 -10 8" fill="none" stroke="#30ba78" stroke-width="4" stroke-linecap="round" /><path d="M-10 -16 C-10 -6 10 -6 10 4" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" /></g><text x="1624" y="526" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">SUSE Linux</text><text x="1624" y="562" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">Enterprise</text></g><g id="s5-lg3" opacity="0"><g transform="translate(1590 640)"><polygon points="14.7,8.5 0.0,17.0 -14.7,8.5 -14.7,-8.5 -0.0,-17.0 14.7,-8.5" fill="#0c322c" stroke="#30ba78" stroke-width="3" stroke-linejoin="round" /></g><text x="1624" y="650" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">dependencies</text></g><g id="s5-lg4" opacity="0"><g transform="translate(1590 740)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#30ba78" /></g><text x="1624" y="750" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">application</text></g>
+        </svg>
+        <div class="block step-label" id="s5-h">Built on <span class="hl">SUSE Linux Enterprise</span> base containers</div>
+        <div class="card cardbox " id="s5-card" style="top: 215px">
+          <div class="point" id="s5-p1"><span class="point-mark"></span><span class="line">Linux is SUSE’s core business, since 1992</span></div>
+          <div class="point" id="s5-p2"><span class="point-mark"></span><span class="line">Hardened containers from the same enterprise Linux</span></div>
+          <div class="point" id="s5-p3"><span class="point-mark"></span><span class="line">Built with the tools of SUSE’s Common Criteria EAL4+ certified OS</span></div>
+        </div>
+      </section>
+
+      <section id="s6" class="clip" data-start="60" data-duration="12" data-track-index="1">
+        <svg id="s6-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <text id="s6-r1" x="1030" y="300" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">upstream</text>
+          <text id="s6-r2" x="1525" y="300" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">SUSE</text>
+          <text id="s6-r3" x="1772" y="300" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">you</text>
+          <g id="s6-ch0" opacity="0"><rect x="1030" y="366" width="372" height="68" rx="34" fill="#01564a" stroke="#bababa" stroke-width="3" /><rect id="s6-chf0" x="1030" y="366" width="372" height="68" rx="34" fill="#30ba78" opacity="0" /><text id="s6-cht0" x="1216" y="410" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">upstream release</text></g>
+          <path id="s6-ln0" d="M1402 400 H1420 L1435 520" fill="none" stroke="#90ebcd" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0" /><g id="s6-ch1" opacity="0"><rect x="1030" y="486" width="372" height="68" rx="34" fill="#01564a" stroke="#bababa" stroke-width="3" /><rect id="s6-chf1" x="1030" y="486" width="372" height="68" rx="34" fill="#30ba78" opacity="0" /><text id="s6-cht1" x="1216" y="530" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Linux library update</text></g>
+          <path id="s6-ln1" d="M1402 520 H1420 L1435 520" fill="none" stroke="#90ebcd" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0" /><g id="s6-ch2" opacity="0"><rect x="1030" y="606" width="372" height="68" rx="34" fill="#01564a" stroke="#bababa" stroke-width="3" /><rect id="s6-chf2" x="1030" y="606" width="372" height="68" rx="34" fill="#30ba78" opacity="0" /><text id="s6-cht2" x="1216" y="650" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">base image update</text></g>
+          <path id="s6-ln2" d="M1402 640 H1420 L1435 520" fill="none" stroke="#90ebcd" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0" />
+          <g transform="translate(1525 520)"><g id="s6-main" opacity="0"><g transform="scale(0.9)"><use href="#crate-body" /></g><circle id="s6-ring" r="122" fill="none" stroke="#90ebcd" stroke-width="8" opacity="0" /></g></g>
+          <g id="s6-pl" opacity="0"><path d="M1625 520 H1690" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" /><path d="M1678 508 L1692 520 L1678 532" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="1662" y="566" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">pull</text></g>
+          <g transform="translate(1662 520)"><g id="s6-pc" opacity="0"><g transform="scale(0.28)"><use href="#crate-body" /></g></g></g>
+          <g transform="translate(1772 520)"><g id="s6-tile" opacity="0"><rect x="-60" y="-60" width="120" height="120" rx="20" fill="#01564a" stroke="#90ebcd" stroke-width="4" /><g transform="translate(0 -14) scale(0.4)"><use href="#crate-body" /></g><text id="s6-tv0" x="0" y="46" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">v1</text><text id="s6-tv1" x="0" y="46" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">v2</text><text id="s6-tv2" x="0" y="46" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">v3</text><text id="s6-tv3" x="0" y="46" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">v4</text></g></g>
+          <text id="s6-pub" x="1050" y="742" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">published</text>
+          <line id="s6-publn" x1="1050" y1="756" x2="1830" y2="756" stroke="#bababa" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity="0" />
+          <g transform="translate(1180 820)"><g id="s6-v0" opacity="0"><g transform="scale(0.62)"><use href="#crate-body" /></g><text x="0" y="78" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">v1</text></g></g><g transform="translate(1370 820)"><g id="s6-v1" opacity="0"><g transform="scale(0.62)"><use href="#crate-body" /></g><text x="0" y="78" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">v2</text></g></g><g transform="translate(1560 820)"><g id="s6-v2" opacity="0"><g transform="scale(0.62)"><use href="#crate-body" /></g><text x="0" y="78" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">v3</text></g></g><g transform="translate(1750 820)"><g id="s6-v3" opacity="0"><g transform="scale(0.62)"><use href="#crate-body" /></g><text x="0" y="78" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">v4</text></g></g>
+        </svg>
+        <div class="block step-label" id="s6-h">Upstream changes. SUSE rebuilds. You pull.</div>
+        <div class="card cardbox " id="s6-card" style="top: 215px">
+          <div class="point" id="s6-p1"><span class="point-mark"></span><span class="line">Upstream releases a new version</span></div>
+          <div class="point" id="s6-p2"><span class="point-mark"></span><span class="line">A Linux library is updated</span></div>
+          <div class="point" id="s6-p3"><span class="point-mark"></span><span class="line">SUSE rebuilds and republishes automatically</span></div>
+        </div>
+      </section>
+
+      <section id="s7" class="clip" data-start="72" data-duration="26" data-track-index="1">
+        <div class="block step-label" id="s7-h">Scanned every day, before you pull</div>
+        <div class="card cardbox " id="s7-card" style="top: 215px">
+          <div class="point" id="s7-p1"><span class="point-mark"></span><span class="line">Every image scanned every day</span></div>
+          <div class="point" id="s7-p2"><span class="point-mark"></span><span class="line">Findings go into the next rebuild</span></div>
+          <div class="point" id="s7-p3"><span class="point-mark"></span><span class="line">The result: near-0 CVEs</span></div>
+        </div>
+        <div class="card cardbox " id="s8-card" style="top: 215px">
+          <div class="point" id="s8-p1"><span class="point-mark"></span><span class="line">A CVE can be present but unexploitable</span></div>
+          <div class="point" id="s8-p2"><span class="point-mark"></span><span class="line">Images ship with an <span class="mono">OpenVEX</span> report</span></div>
+          <div class="point" id="s8-p3"><span class="point-mark"></span><span class="line">Checked against known exploited vulnerabilities (CISA KEV)</span></div>
+        </div>
+      </section>
+
+      <section id="s9" class="clip" data-hold data-start="98" data-duration="14" data-track-index="1">
+        <svg id="s9-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="s9-pa" opacity="0">
+            <rect x="1030" y="215" width="800" height="685" rx="22" fill="#01564a" stroke="#bababa" stroke-width="4" />
+            <circle cx="1064" cy="245" r="7" fill="#bababa" /><circle cx="1090" cy="245" r="7" fill="#bababa" /><circle cx="1116" cy="245" r="7" fill="#bababa" />
+            <text x="1150" y="254" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">verify: SUSE Application Collection</text>
+            <line x1="1030" y1="275" x2="1830" y2="275" stroke="#bababa" stroke-width="3" />
+            <rect x="1062" y="292" width="736" height="8" rx="4" fill="#bababa" opacity="0.3" />
+            <rect id="s9-prog" x="1062" y="292" width="0" height="8" rx="4" fill="#30ba78" />
+          </g>
+          <g id="s9-pr0" opacity="0"><rect x="1034" y="316" width="792" height="120" fill="#025937" /><text x="1062" y="362" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">Provenance</text><text x="1062" y="406" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">SLSA Level 3 · built by SUSE</text><circle cx="1772" cy="376" r="24" fill="#30ba78" /><path d="M1761 376 L1769 385 L1784 366" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g><g id="s9-pr1" opacity="0"><line x1="1062" y1="436" x2="1798" y2="436" stroke="#bababa" stroke-width="2" opacity="0.4" /><text x="1062" y="482" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">SBOM</text><text x="1062" y="526" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">SPDX · CycloneDX</text><circle cx="1772" cy="496" r="24" fill="#30ba78" /><path d="M1761 496 L1769 505 L1784 486" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g><g id="s9-pr2" opacity="0"><line x1="1062" y1="556" x2="1798" y2="556" stroke="#bababa" stroke-width="2" opacity="0.4" /><text x="1062" y="602" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">Scans</text><text x="1062" y="646" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">CVE · antivirus</text><circle cx="1772" cy="616" r="24" fill="#30ba78" /><path d="M1761 616 L1769 625 L1784 606" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g><g id="s9-pr3" opacity="0"><line x1="1062" y1="676" x2="1798" y2="676" stroke="#bababa" stroke-width="2" opacity="0.4" /><text x="1062" y="722" font-family="SUSE, sans-serif" font-weight="500" font-size="38" fill="#ffffff">OpenVEX</text><rect x="1232" y="690" width="154" height="42" rx="21" fill="none" stroke="#90ebcd" stroke-width="3" /><text x="1309" y="719" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#90ebcd">CISA KEV</text><text x="1062" y="766" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">which findings matter</text><circle cx="1772" cy="736" r="24" fill="#30ba78" /><path d="M1761 736 L1769 745 L1784 726" fill="none" stroke="#0c322c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /></g><g id="s9-seal" opacity="0"><rect x="1040" y="812" width="780" height="72" rx="18" fill="#30ba78" /><text x="1066" y="858" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#0c322c">Signed with sigstore: unchanged since signing</text></g>
+          <g transform="translate(1772 866)"><g id="s9-medal" opacity="0" transform="translate(0 -360) rotate(-38) scale(1.7)"><g transform="rotate(14)"><circle cx="8" cy="12" r="42" fill="#000000" opacity="0.35" /><path d="M-25 28 L-3 28 L-15 100 L-26 87 L-37 100 Z" fill="#30ba78" /><path d="M3 28 L25 28 L37 100 L26 87 L15 100 Z" fill="#90ebcd" /><circle r="42" fill="#0c322c" /><circle r="42" fill="none" stroke="#90ebcd" stroke-width="5" /><circle r="32" fill="none" stroke="#90ebcd" stroke-width="2" opacity="0.6" /><path d="M-15 0 L-4 13 L17 -13" fill="none" stroke="#90ebcd" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g>
+        </svg>
+        <div class="block step-label" id="s9-h">Don’t take our word for it</div>
+        <div class="card cardbox " id="s9-card" style="top: 215px">
+          <div class="point" id="s9-p1"><span class="point-mark"></span><span class="line">SLSA Level 3 provenance shows who built it, and how</span></div>
+          <div class="point" id="s9-p2"><span class="point-mark"></span><span class="line">SBOMs show what is inside</span></div>
+          <div class="point" id="s9-p3"><span class="point-mark"></span><span class="line">Every document is signed, so it has not changed</span></div>
+          <div class="card-close" id="s9-close">Trusted and hardened containers, proof attached</div>
+        </div>
+      </section>
+
+      <section id="s10" class="clip" data-hold data-start="112" data-duration="12" data-track-index="1">
+        <svg id="s10-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(248 800)"><g id="s10-sue" opacity="0"><g transform="scale(2.6)">
+            <circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+            <path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+            <path d="M-7 5.5 L0 18 L7 5.5 Z" fill="#ffffff" />
+            <rect x="-3.5" y="-3" width="7" height="12" rx="3" fill="#90ebcd" />
+            <ellipse cx="0" cy="-12" rx="12" ry="14" fill="#90ebcd" />
+            <path d="M-15 -10 C-18 -34 18 -34 15 -10 L16 3 Q12.5 6 10 3 L10 -17 Q1 -23 -9 -15 L-10 3 Q-12.5 6 -16 3 Z" fill="#ffffff" />
+            <circle cx="-4.2" cy="-10.5" r="1.4" fill="#0c322c" /><circle cx="4.2" cy="-10.5" r="1.4" fill="#0c322c" />
+            <path d="M-3.6 -4.2 Q0 -1.2 3.6 -4.2" fill="none" stroke="#0c322c" stroke-width="1.2" stroke-linecap="round" />
+          </g><text x="0" y="142" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Sue</text></g></g>
+          <text id="s10-reg" x="1030" y="384" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">dp.apps.rancher.io</text>
+          <g id="s10-src" opacity="0"><rect x="1030" y="400" width="240" height="240" rx="22" fill="#025937" stroke="#ffffff" stroke-width="5" />
+            <g transform="translate(1150 468) scale(0.42)"><use href="#crate-body" /></g>
+            <text x="1150" y="548" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="30" fill="#ffffff">SUSE</text><text x="1150" y="584" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="30" fill="#ffffff">Application</text><text x="1150" y="620" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="30" fill="#ffffff">Collection</text></g>
+          <g id="s10-a1" opacity="0"><path d="M1270 470 H1380 V290 H1555" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12" /><path d="M1541 278 L1555 290 L1541 302" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="1328" y="264" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd">helm install</text></g>
+          <g transform="translate(1655 290) scale(1.0)"><g id="s10-ca" opacity="0"><rect x="-100" y="-75" width="200" height="150" rx="18" fill="none" stroke="#008878" stroke-width="4" stroke-dasharray="14 10" /><rect x="-83" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-83" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect id="s10-car" x="-23" y="7" width="46" height="46" rx="9" fill="#fe7c3f" /><g id="s10-cah" opacity="0"><rect x="-23" y="7" width="46" height="46" rx="9" fill="#30ba78" /><path d="M-11 31 L-3 39 L12 22" fill="none" stroke="#0c322c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g>
+          <text id="s10-cap1" x="1655" y="405" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#fe7c3f" opacity="0">nginx2root</text><text id="s10-cap1b" x="1655" y="405" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#90ebcd" opacity="0">trusted nginx</text>
+          <g transform="translate(1270 470)"><g id="s10-pc" opacity="0"><g transform="scale(0.28)"><use href="#crate-body" /></g></g></g>
+          <g id="s10-a2" opacity="0"><path d="M1270 560 H1480" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12" /><path d="M1466 548 L1480 560 L1466 572" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g id="s10-prime" opacity="0"><rect x="1480" y="530" width="350" height="60" rx="16" fill="#025937" stroke="#ffffff" stroke-width="4" /><text x="1655" y="570" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="30" fill="#ffffff">SUSE Rancher Prime</text></g>
+          <g id="s10-fl" opacity="0"><path d="M1535 590 V654 M1655 590 V654 M1775 590 V654" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" /></g>
+          <g transform="translate(1535 700) scale(0.5)"><g id="s10-f0" opacity="0"><rect x="-100" y="-75" width="200" height="150" rx="18" fill="none" stroke="#008878" stroke-width="4" stroke-dasharray="14 10" /><rect x="-83" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-83" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect id="s10-f0r" x="-23" y="7" width="46" height="46" rx="9" fill="#fe7c3f" /><g id="s10-f0h" opacity="0"><rect x="-23" y="7" width="46" height="46" rx="9" fill="#30ba78" /><path d="M-11 31 L-3 39 L12 22" fill="none" stroke="#0c322c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g><g transform="translate(1655 700) scale(0.5)"><g id="s10-f1" opacity="0"><rect x="-100" y="-75" width="200" height="150" rx="18" fill="none" stroke="#008878" stroke-width="4" stroke-dasharray="14 10" /><rect x="-83" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-83" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect id="s10-f1r" x="-23" y="7" width="46" height="46" rx="9" fill="#fe7c3f" /><g id="s10-f1h" opacity="0"><rect x="-23" y="7" width="46" height="46" rx="9" fill="#30ba78" /><path d="M-11 31 L-3 39 L12 22" fill="none" stroke="#0c322c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g><g transform="translate(1775 700) scale(0.5)"><g id="s10-f2" opacity="0"><rect x="-100" y="-75" width="200" height="150" rx="18" fill="none" stroke="#008878" stroke-width="4" stroke-dasharray="14 10" /><rect x="-83" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="-53" width="46" height="46" rx="9" fill="#01564a" /><rect x="-83" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="-23" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect x="37" y="7" width="46" height="46" rx="9" fill="#01564a" /><rect id="s10-f2r" x="-23" y="7" width="46" height="46" rx="9" fill="#fe7c3f" /><g id="s10-f2h" opacity="0"><rect x="-23" y="7" width="46" height="46" rx="9" fill="#30ba78" /><path d="M-11 31 L-3 39 L12 22" fill="none" stroke="#0c322c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g></g>
+          <text id="s10-cap2" x="1655" y="792" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">your clusters</text>
+          <g id="s10-mir" opacity="0"><rect x="1030" y="720" width="240" height="100" rx="22" fill="none" stroke="#90ebcd" stroke-width="4" stroke-dasharray="10 8" /><text x="1150" y="780" text-anchor="middle" font-family="SUSE, sans-serif" font-weight="500" font-size="30" fill="#ffffff">your registry</text></g>
+          <g id="s10-ma" opacity="0"><path d="M1150 640 V720" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12" /><path d="M1270 770 H1420 V700 H1480" fill="none" stroke="#90ebcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12" /></g>
+        </svg>
+        <div class="block step-label" id="s10-h">That’s why I trust it in production</div>
+        <div class="card cardbox bubble-tail" id="s10-card" style="top: 215px; height: 374px; display: flex; flex-direction: column; justify-content: center">
+          <div class="point" id="s10-p1"><span class="point-mark"></span><span class="line">My teams pull it with standard tools</span></div>
+          <div class="point" id="s10-p2"><span class="point-mark"></span><span class="line">I roll it out to every cluster with <span class="hl" style="white-space: nowrap">SUSE Rancher Prime</span></span></div>
+          <div class="point" id="s10-p3"><span class="point-mark"></span><span class="line">We can mirror it to our own registry</span></div>
+        </div>
+      </section>
+
+      <section id="s11" class="clip" data-hold data-start="124" data-duration="11" data-track-index="1">
+        <svg id="s11-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(248 800)"><g id="s11-sue" opacity="0"><g transform="scale(2.6)">
+            <circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+            <path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+            <path d="M-7 5.5 L0 18 L7 5.5 Z" fill="#ffffff" />
+            <rect x="-3.5" y="-3" width="7" height="12" rx="3" fill="#90ebcd" />
+            <ellipse cx="0" cy="-12" rx="12" ry="14" fill="#90ebcd" />
+            <path d="M-15 -10 C-18 -34 18 -34 15 -10 L16 3 Q12.5 6 10 3 L10 -17 Q1 -23 -9 -15 L-10 3 Q-12.5 6 -16 3 Z" fill="#ffffff" />
+            <circle cx="-4.2" cy="-10.5" r="1.4" fill="#0c322c" /><circle cx="4.2" cy="-10.5" r="1.4" fill="#0c322c" />
+            <path d="M-3.6 -4.2 Q0 -1.2 3.6 -4.2" fill="none" stroke="#0c322c" stroke-width="1.2" stroke-linecap="round" />
+          </g><text x="0" y="142" text-anchor="middle" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Sue</text></g></g>
+        </svg>
+        <div class="block step-label" id="s11-h">And my clusters only run what I trust</div>
+        <div class="card cardbox bubble-tail" id="s11-card" style="top: 215px; height: 374px; display: flex; flex-direction: column; justify-content: center">
+          <div class="point" id="s11-p1"><span class="point-mark"></span><span class="line"><span class="hl" style="white-space: nowrap">SUSE Security Admission Controller</span> checks every pod</span></div>
+          <div class="point" id="s11-p2"><span class="point-mark"></span><span class="line">Unsigned and privileged pods are rejected</span></div>
+          <div class="point" id="s11-p3"><span class="point-mark"></span><span class="line">I manage policies in <span class="hl" style="white-space: nowrap">SUSE Rancher Prime</span></span></div>
+        </div>
+      </section>
+
+      <section id="s11b" class="clip" data-start="135" data-duration="8" data-track-index="1">
+        <svg id="s11b-svg" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="930" width="1920" height="150" fill="#01564a" opacity="0.45" />
+          <line x1="0" y1="930" x2="1920" y2="930" stroke="#bababa" stroke-width="3" opacity="0.6" />
+          <g id="s11b-mail" opacity="0"><g transform="translate(-958 80)"><rect x="1030" y="250" width="800" height="374" rx="22" fill="#01564a" stroke="#bababa" stroke-width="4" /><circle cx="1064" cy="282" r="7" fill="#bababa" /><circle cx="1090" cy="282" r="7" fill="#bababa" /><circle cx="1116" cy="282" r="7" fill="#bababa" /><text x="1150" y="291" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Inbox</text><g id="s11b-res" opacity="0"><rect x="1580" y="263" width="218" height="40" rx="20" fill="#30ba78" /><path d="M1602 283 L1610 292 L1626 274" fill="none" stroke="#0c322c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><text x="1642" y="291" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#0c322c">Resolved</text></g><line x1="1030" y1="312" x2="1830" y2="312" stroke="#bababa" stroke-width="3" /><text x="1062" y="357" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">From:</text><text x="1220" y="357" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">Sue</text><text x="1062" y="397" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">To:</text><text x="1220" y="397" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#ffffff">CISO</text><text x="1062" y="437" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa">Subject:</text><text x="1220" y="438" font-family="SUSE, sans-serif" font-weight="500" font-size="29" fill="#ffffff">Re: Container vulnerable to nginx2root</text><line x1="1062" y1="459" x2="1798" y2="459" stroke="#bababa" stroke-width="2" opacity="0.6" /><text x="1062" y="515" font-family="SUSE, sans-serif" font-weight="400" font-size="30" fill="#bababa">Replaced with SUSE Application Collection images.</text><text x="1062" y="559" font-family="SUSE, sans-serif" font-weight="400" font-size="30" fill="#bababa">Provenance, SBOM and signature attached.</text><text x="1062" y="603" font-family="SUSE, sans-serif" font-weight="400" font-size="30" fill="#bababa">Unsigned images can no longer run.</text></g></g>
+          <g id="s11b-building" opacity="0">
+            <rect x="1180" y="300" width="620" height="630" rx="26" fill="#01564a" />
+            <rect x="1160" y="280" width="660" height="36" rx="14" fill="#025937" />
+            <rect x="1220" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w0" x="1220" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1360" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w1" x="1360" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1500" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w2" x="1500" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1640" y="340" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w3" x="1640" y="340" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1220" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w4" x="1220" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1360" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w5" x="1360" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1500" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w6" x="1500" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1640" y="460" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w7" x="1640" y="460" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1220" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w8" x="1220" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0" /><rect x="1360" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w9" x="1360" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1500" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w10" x="1500" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" /><rect x="1640" y="580" width="110" height="80" rx="12" fill="#0c322c" /><rect class="s11b-lit" id="s11b-w11" x="1640" y="580" width="110" height="80" rx="12" fill="#90ebcd" opacity="0.8" />
+            <rect x="1405" y="690" width="150" height="240" rx="14" fill="#0c322c" stroke="#90ebcd" stroke-width="4" />
+            <line x1="1480" y1="692" x2="1480" y2="928" stroke="#90ebcd" stroke-width="3" opacity="0.7" />
+          </g>
+          <g id="s11b-sue" opacity="0" transform="translate(0 930) scale(0.78)">
+            <g id="s11b-armb" transform="translate(0 -176) rotate(0)"><path d="M-7 0 H7 L6 58 H-6 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><circle cx="0" cy="65" r="8" fill="#90ebcd" /></g>
+            <g id="s11b-legl" transform="translate(-8 -92) rotate(0)"><path d="M-11 0 H11 L9 76 H-9 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><path d="M-9 76 H9 L9 84 Q24 84 26 90 V92 H-9 Z" fill="#ffffff" /></g>
+            <g id="s11b-legr" transform="translate(8 -92) rotate(0)"><path d="M-11 0 H11 L9 76 H-9 Z" fill="#025937" stroke="#90ebcd" stroke-width="3" stroke-linejoin="round" /><path d="M-9 76 H9 L9 84 Q24 84 26 90 V92 H-9 Z" fill="#ffffff" /></g>
+            <path d="M-30 -168 Q-30 -184 -15 -184 H15 Q30 -184 30 -168 L27 -92 H-27 Z" fill="#30ba78" />
+            <path d="M-11 -184 L0 -148 L11 -184 Z" fill="#ffffff" />
+            <path d="M-11 -184 L-2 -120 M11 -184 L2 -120" stroke="#025937" stroke-width="3" stroke-linecap="round" fill="none" />
+            <line x1="18" y1="-182" x2="-34" y2="-128" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+            <rect x="-58" y="-134" width="44" height="40" rx="9" fill="#025937" stroke="#ffffff" stroke-width="4" />
+            <rect x="-6" y="-200" width="12" height="18" rx="5" fill="#90ebcd" />
+            <ellipse cx="0" cy="-219" rx="21" ry="24" fill="#90ebcd" />
+            <path d="M-26 -214 C-30 -254 30 -254 26 -214 L27 -190 Q22 -184 17 -190 L17 -226 Q2 -236 -16 -222 L-17 -190 Q-22 -184 -27 -190 Z" fill="#ffffff" />
+            <circle cx="-6" cy="-217" r="2.4" fill="#0c322c" /><circle cx="6" cy="-217" r="2.4" fill="#0c322c" /><path d="M-5 -206.5 Q0 -202 5 -206.5" fill="none" stroke="#0c322c" stroke-width="2.4" stroke-linecap="round" />
+            <g id="s11b-armr" transform="translate(0 -176) rotate(0)"><path d="M-7 0 H7 L6 58 H-6 Z" fill="#30ba78" stroke="#025937" stroke-width="3" stroke-linejoin="round" /><circle cx="0" cy="65" r="8" fill="#90ebcd" /></g>
+          </g>
+        </svg>
+        <div class="block dateline" id="s11b-date" style="top: 236px">Monday, 17:30</div>
+      </section>
+
+      <section id="s12" class="clip" data-hold data-start="143" data-duration="14" data-track-index="1">
+        <div class="block end-h" id="e-h" style="top: 290px; width: 1100px"><span class="line">Truly sovereign.</span><span class="line">Delivered everywhere.</span></div>
+        <div class="block end-sub" id="e-sub" style="top: 560px; width: 1100px"><span class="line">Built in Europe, on SUSE Linux Enterprise.</span><span class="line">Verifiable at every step.</span></div>
+        <div class="block end-small" id="e-small" style="top: 790px; width: 1100px"><span class="mono line" id="e-link" style="color: var(--mint); font-size: 44px">apps.rancher.io</span></div>
+        <svg id="e-av" class="svg-full" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(150 935) scale(0.77)"><g id="e-sue" opacity="0"><g transform="scale(2.6)">
+            <circle r="36" fill="#01564a" stroke="#90ebcd" stroke-width="1.6" />
+            <path d="M-26 24.9 C-26 8 -14 5 0 5 C14 5 26 8 26 24.9 A36 36 0 0 1 -26 24.9 Z" fill="#30ba78" />
+            <path d="M-7 5.5 L0 18 L7 5.5 Z" fill="#ffffff" />
+            <rect x="-3.5" y="-3" width="7" height="12" rx="3" fill="#90ebcd" />
+            <ellipse cx="0" cy="-12" rx="12" ry="14" fill="#90ebcd" />
+            <path d="M-15 -10 C-18 -34 18 -34 15 -10 L16 3 Q12.5 6 10 3 L10 -17 Q1 -23 -9 -15 L-10 3 Q-12.5 6 -16 3 Z" fill="#ffffff" />
+            <circle cx="-4.2" cy="-10.5" r="1.4" fill="#0c322c" /><circle cx="4.2" cy="-10.5" r="1.4" fill="#0c322c" />
+            <path d="M-3.6 -4.2 Q0 -1.2 3.6 -4.2" fill="none" stroke="#0c322c" stroke-width="1.2" stroke-linecap="round" />
+          </g></g></g>
+          <text id="e-quote" x="250" y="925" font-family="SUSE, sans-serif" font-weight="400" font-size="42" fill="#ffffff" opacity="0">Now I can show my CISO the proof.</text>
+          <text id="e-who" x="250" y="972" font-family="SUSE Mono, ui-monospace, monospace" font-weight="500" font-size="29" fill="#bababa" opacity="0">Sue, platform engineer</text>
+        </svg>
+        <img id="e-qr" src="assets/apps-qr.svg" alt="QR code to apps.rancher.io" style="position: absolute; left: 1330px; top: 300px; width: 400px; height: 400px; border-radius: 22px; background: #fff; display: block" />
+        <div id="e-qr-cap" class="mono" style="position: absolute; left: 1330px; top: 726px; width: 400px; text-align: center; font-size: 29px; color: var(--mint)">SUSE Application Collection</div>
+      </section>
+
+      <!-- SUSE logo top right for the hook (0-36 s); from scene 4, when the film dives into the product, the stacked SUSE Application Collection logo replaces it (never both at once) -->
+      <section id="logo-clip" class="clip" data-start="0" data-duration="36" data-track-index="3">
+        <img class="logo" id="logo" src="assets/SUSE_Logo-hor_L_Green-White-neg_sRGB.svg" alt="SUSE" />
+      </section>
+      <section id="logo-ac-clip" class="clip" data-start="36" data-duration="121" data-track-index="3">
+        <img class="logo-ac" id="logo-ac" src="assets/SUSE_ApplicationCollection_neg-green-stacked.svg" alt="SUSE Application Collection" />
+      </section>
+    </div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const $ = (id) => document.getElementById(id);
+        const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+        const seg = (t, a, d) => clamp01((t - a) / d);
+        const lerp = (a, b, p) => a + (b - a) * p;
+        const e2o = (x) => 1 - (1 - x) * (1 - x);
+
+        // ---------- house motion: fade up 0.6 s power3.out, exits 0.5 s power2.in ----------
+        const FADE = 0.6;
+        const fadeUp = (sel, at, dist) =>
+          tl.fromTo(sel, { opacity: 0, y: dist == null ? 28 : dist }, { opacity: 1, y: 0, duration: FADE, ease: "power3.out" }, at);
+        const fadeOut = (sel, at) =>
+          tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, at);
+        const pop = (sel, at) =>
+          tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, at);
+        const pulse = (sel, at, peak) =>
+          tl.fromTo(sel, { opacity: 0 }, { opacity: peak || 1, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, at);
+
+        // GSAP defaults an SVG element's transform origin to the top-left of its box; centre it for everything that scales
+        gsap.set(["#s6-ring", "#s10-cah", "#s10-f0h", "#s10-f1h", "#s10-f2h", "#s3-c0", "#s3-c1", "#s3-c2", "#s3-c3", "#s3-c4", "#s3-c5", "#s4-sv0", "#s4-sv1", "#s4-sv2", "#s4-pp0", "#s4-pp1", "#s4-pp2", "#sc-d0", "#sc-d1", "#sc-d2", "#sc-d3", "#sc-d4", "#sc-d5", "#sc-d6", "#sc-d7", "#sc-ok", "#sn0_0", "#sn0_1", "#sn0_2", "#sn1_0", "#sn1_1", "#sn1_2", "#sn2_0", "#sn2_1", "#sn3_0", "#sn3_1", "#sn3_2", "#sn4_0", "#sn4_1", "#cl-p0", "#cl-p1", "#cl-p2", "#cl-p3", "#cl-p4", "#cl-p5", "#cl-p6", "#cl-p7", "#cl-p8", "#cl-new"], { transformOrigin: "50% 50%" });
+
+        // scene boundaries (authored seconds). The picture is silent for now: when the voiceover arrives, only WARP at the bottom changes.
+        const B = [0, 12, 24, 36, 48, 60, 72, 98, 112, 124, 135, 143, 157];
+        const SCENES = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s9", "s10", "s11", "s11b"];
+        SCENES.forEach((id, i) => fadeOut("#" + id, B[i + 1] - 0.5));
+
+        // logos: the horizontal SUSE logo hands over to the stacked product logo when scene 4 starts
+        fadeOut("#logo", 35.4);
+        tl.fromTo("#logo-ac", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 36.3);
+
+        // text block of a scene: card at S+2.0, then the lines at the given offsets
+        const lines = (sid, S, offs) => {
+          fadeUp("#" + sid + "-card", S + 2.0, 24);
+          offs.forEach((o, i) => fadeUp("#" + sid + "-p" + (i + 1), S + o, 14));
+        };
+
+        // ---------- typewriter headers (24 characters/s, mint caret) ----------
+        const typers = [];
+        const initTyper = (id, t0, cps) => {
+          const host = $(id);
+          const chars = [];
+          const walk = (node) => {
+            Array.from(node.childNodes).forEach((n) => {
+              if (n.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                for (const ch of n.textContent) {
+                  const sp = document.createElement("span");
+                  sp.textContent = ch;
+                  frag.appendChild(sp);
+                  chars.push(sp);
+                }
+                n.replaceWith(frag);
+              } else if (n.nodeType === 1) walk(n);
+            });
+          };
+          walk(host);
+          const caret = document.createElement("span");
+          caret.className = "tw-caret";
+          typers.push({ chars, caret, t0, cps, last: -1 });
+        };
+        [["s2-h", 12.6], ["s3-h", 24.6], ["s4-h", 36.6], ["s5-h", 48.6], ["s6-h", 60.6], ["s7-h", 72.6], ["s9-h", 98.6], ["s10-h", 112.6], ["s11-h", 124.6]].forEach(([id, t0]) => initTyper(id, t0, 24));
+        const runTypers = (t) => {
+          typers.forEach((ty) => {
+            const len = ty.chars.length;
+            const n = Math.max(0, Math.min(len, Math.floor((t - ty.t0) * ty.cps)));
+            if (n !== ty.last) {
+              ty.chars.forEach((c, i) => (c.style.opacity = i < n ? "1" : "0"));
+              if (n < len) ty.chars[n].before(ty.caret);
+              else ty.chars[len - 1].after(ty.caret);
+              ty.last = n;
+            }
+            const done = ty.t0 + len / ty.cps;
+            ty.caret.style.opacity = t >= ty.t0 && t < done ? "1" : "0";
+          });
+        };
+
+        // ================= 1. Monday morning, 0-12 =================
+        tl.fromTo("#s1-building", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 0.1);
+        fadeUp("#s1-date", 0.4);
+        fadeUp("#s1-h", 1.2);
+        fadeUp("#s1-l2", 2.4);
+        lines("s1", 4.0, [2.4, 3.6]);                       // card at 6.0, lines 6.4 and 7.6
+        [1, 3, 4, 6, 9, 10, 2, 7, 0, 11].forEach((k, i) => tl.fromTo("#s1-w" + k, { opacity: 0 }, { opacity: 0.8, duration: 0.6, ease: "power2.out" }, 8.4 + 0.18 * i));
+
+        // ================= 2. The ticket, 12-24 =================
+        tl.fromTo("#s2-ticket", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 13.0);
+        fadeUp("#s2-sue", 13.4, 16);
+        // Sue scans the unknown image: a progress bar runs, then the findings appear one by one
+        fadeUp("#s2-scan", 14.4, 16);
+        tl.fromTo("#s2-prog", { attr: { width: 0 } }, { attr: { width: 736 }, duration: 1.3, ease: "power1.inOut" }, 14.9);
+        [16.4, 17.1, 17.6, 18.1, 18.6].forEach((t, i) => fadeUp("#s2-sr" + i, t, 8));
+        // then the speech bubble: the three questions she cannot answer
+        lines("s2", 16.8, [2.6, 3.8, 5.0]);                   // card 18.8, lines 19.4 / 20.6 / 21.8
+
+        // ================= 3. SUSE Application Collection, 24-36 =================
+        fadeUp("#s3-sue", 24.6, 16);
+        fadeUp("#s3-prime", 24.8, 18);
+        fadeUp("#s3-ac", 26.2, 18);
+        tl.fromTo("#s3-planks", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 27.6);
+        for (let i = 0; i < 6; i++) fadeUp("#s3-c" + i, 28.0 + 0.35 * i, 20);
+        lines("s3", 24, [2.6, 4.4]);                        // card 26.0, lines 26.6 / 28.4
+        fadeUp("#s3-close", 31.0, 14);                      // closing line, no bullet: hands over to scene 4
+
+        // ================= 4. Built in Europe, 36-48 =================
+        tl.fromTo("#fw", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 36.6);
+        fadeOut("#fw", 47.2);
+        tl.fromTo("#s4-map", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 37.2);
+        [39.6, 40.3, 41.0].forEach((t, i) => pop("#s4-sv" + i, t));
+        [41.8, 42.4, 43.0].forEach((t, i) => pop("#s4-pp" + i, t));
+        lines("s4", 36, [2.4, 4.0, 5.6]);                   // card 38.0, lines 38.4 / 40.0 / 41.6
+
+        // ================= 5. SUSE Linux Enterprise, 48-60: a rotating helix, zoom out to a cell, dependencies and application dock in =================
+        fadeUp("#s5-nuc", 49.0, 0);
+        fadeUp("#s5-hx", 49.0, 0);
+        fadeUp("#s5-lg1", 49.8, 12);
+        tl.fromTo("#s5-membrane", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 53.3);
+        for (let i = 0; i < 5; i++) tl.fromTo("#s5-tile" + i, { opacity: 0, x: -90, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out" }, 54.6 + 0.3 * i);
+        fadeUp("#s5-lg3", 55.4, 12);
+        tl.fromTo("#s5-app", { opacity: 0, x: 140, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "power3.out" }, 56.0);
+        fadeUp("#s5-lg4", 56.6, 12);
+        tl.fromTo("#s5-box", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 57.6);
+        lines("s5", 48, [2.4, 4.8, 7.4]);                   // card 50.0, lines 50.4 / 52.8 / 55.4
+
+        // ================= 6. Upstream changes. SUSE rebuilds. You pull. (60-72) =================
+        fadeUp("#s6-r2", 61.0, 10); fadeUp("#s6-main", 61.0, 16);
+        fadeUp("#s6-r3", 61.6, 10); fadeUp("#s6-tile", 61.6, 16);
+        fadeUp("#s6-r1", 62.0, 10);
+        tl.fromTo(["#s6-pub", "#s6-publn", "#s6-pl"], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 62.2);
+        fadeUp("#s6-v0", 62.4, 14);
+        fadeUp("#s6-tv0", 62.4, 6);
+        const TRIG = [63.6, 66.2, 68.8];
+        TRIG.forEach((T, i) => {
+          fadeUp("#s6-ch" + i, T - 0.6, 16);
+          tl.fromTo("#s6-ln" + i, { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, T - 0.3);
+          pulse("#s6-chf" + i, T, 0.9);
+          tl.fromTo("#s6-ring", { opacity: 0, attr: { r: 100 } }, { opacity: 1, attr: { r: 128 }, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, T + 0.2);
+          const SL = [1180 + 190 * (i + 1), 820];
+          tl.fromTo("#s6-v" + (i + 1), { opacity: 0, x: 1525 - SL[0], y: 520 - SL[1], scale: 1.0 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 1.0, ease: "power2.inOut", immediateRender: true }, T + 0.5);
+          // the new version is pulled: a small crate travels to the tile, which swaps its version label
+          tl.fromTo("#s6-pc", { opacity: 0, x: -20 }, { opacity: 1, x: 22, duration: 0.5, ease: "power1.inOut", yoyo: true, repeat: 1, immediateRender: false }, T + 1.5);
+          tl.fromTo("#s6-tv" + i, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, T + 1.9);
+          tl.fromTo("#s6-tv" + (i + 1), { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, T + 1.9);
+        });
+        lines("s6", 60, [2.6, 5.4, 8.4]);                   // card 62.0, lines 62.6 / 65.4 / 68.4
+
+        // ================= 7. Scanned every day, before you pull (72-98): SUSE scans its catalogue, zooms into one artifact, then assesses and ships it =================
+        const DL = 1.6, DAY0 = 74.0;                         // one day of the tape lasts 1.6 s; Monday starts at 74.0
+        const dayC = (k) => DAY0 + DL * k + DL / 2;          // the moment day k sits under the container
+        fadeUp("#sc-role", 72.8, 10);
+        fadeUp("#sc-tape", 73.0, 16);
+        fadeUp("#sc-crate", 73.0, 14);
+        [0, 1, 2, 3, 4].forEach((i) => fadeUp("#sc-nc" + i, 73.2 + 0.2 * i, 14));
+        // the version in the crate window ticks up each time a rebuild is published
+        const bump = (n, t) => {
+          tl.fromTo("#sc-vt" + n, { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, t);
+          tl.fromTo("#sc-vt" + (n + 1), { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+        };
+        // Monday, wide shot: the beam sweeps the whole shelf and findings pop up as it passes (the shelf is the world scaled by 0.5 about the focus crate)
+        const popT = (wx) => DAY0 + (DL * (1424 + 0.5 * (wx - 1424) - 1060)) / 730;
+        [-170, 170, -182, 182, -49, 134, -134, 0].forEach((dx, i) => tl.fromTo("#sc-d" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, popT(1424 + dx)));
+        [[896, [-170, 182, -49]], [1424, [170, -182, 134]], [1952, [0, -134]], [896, [-182, 0, 170]], [1952, [-170, 134]]].forEach(([wx, dxs], i) =>
+          dxs.forEach((dx, j) => tl.fromTo("#sn" + i + "_" + j, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, popT(wx + dx))));
+        // The scan runs every day (a check on each day of the tape). Rebuilds happen only when something changed: Thursday and Saturday.
+        // At each rebuild the version goes up and the findings it fixes disappear together.
+        const REBUILDS = [{ t: dayC(3), dots: [0, 1, 2], from: 1 }, { t: dayC(5), dots: [3, 4], from: 2 }];
+        REBUILDS.forEach((rb) => {
+          bump(rb.from, rb.t);
+          rb.dots.forEach((d, n) => tl.fromTo("#sc-d" + d, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0, duration: 0.35, ease: "power2.in", immediateRender: false }, rb.t + 0.18 * n));
+        });
+        // phase 1 card: scanned, rebuilt, the result
+        fadeUp("#s7-card", 74.0, 24);
+        fadeUp("#s7-p1", 74.4, 14);
+        fadeUp("#s7-p2", 79.0, 14);
+        fadeUp("#s7-p3", 83.4, 14);
+        fadeOut("#s7-card", 85.0);
+        fadeOut("#sc-tape", 85.2);
+        fadeOut("#sc-role", 85.2);                            // the "SUSE" label belongs to phase 1 only
+
+        // phase 2: SUSE assesses before it ships (VEX, known exploited), then a single payoff
+        fadeUp("#s8-card", 85.9, 24);
+        fadeUp("#s8-p1", 86.3, 14);
+        fadeUp("#s8-p2", 89.0, 14);
+        fadeUp("#s8-p3", 92.2, 14);
+        fadeUp("#sc-cap1", 86.8, 12);
+        fadeUp("#sc-chip0", 86.9, 12);
+        tl.fromTo("#sc-dg6", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 87.1);
+        fadeUp("#sc-chip1", 88.3, 12);
+        tl.fromTo("#sc-dg5", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 88.5);
+        tl.fromTo("#sc-vl", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 89.0);
+        fadeUp("#sc-vex", 89.0, 16);
+        [0, 1, 2].forEach((i) => fadeUp("#sc-vr" + i, 89.8 + 0.45 * i, 8));
+        fadeUp("#sc-chip2", 91.0, 12);
+        fadeUp("#sc-kev", 92.6, 12);                          // second check: is it known to be exploited? not known
+        fadeOut("#sc-chip2", 94.0);
+        fadeOut("#sc-kev", 94.0);
+        tl.fromTo("#sc-d7", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 94.2);
+        bump(3, 94.2);
+        tl.fromTo("#sc-vm2p", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 94.3);
+        tl.fromTo("#sc-vm2g", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 94.3);
+        fadeUp("#sc-cap2", 94.6, 12);
+        pop("#sc-ok", 95.6);                                  // the payoff: trusted and verified
+        fadeOut("#scan-clip", 97.5);
+
+        // ================= 9. Don't take our word for it (98-112): the documents appear one by one, then the signature seals them, then the payoff =================
+        fadeUp("#s9-pa", 99.0, 16);
+        tl.fromTo("#s9-prog", { attr: { width: 0 } }, { attr: { width: 736 }, duration: 1.4, ease: "power1.inOut" }, 99.4);
+        [100.8, 102.0, 103.2, 104.4].forEach((t, i) => fadeUp("#s9-pr" + i, t, 10));   // provenance, SBOM, scans, OpenVEX
+        fadeUp("#s9-seal", 105.6, 12);                       // the signature strip
+        // the seal of approval is dropped onto the box (computed from t in render(): falls from above, tilting, lands with a small squash)
+        fadeUp("#s9-close", 107.2, 14);                      // the payoff
+
+        // ================= 10. Now my teams pull from one place (112-124): one source, two ways in, and a mirror =================
+        tl.fromTo("#s10-sue", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.8)" }, 112.8);
+        fadeUp("#s10-src", 113.2, 16);
+        fadeUp("#s10-reg", 113.4, 10);
+        lines("s10", 112, [2.4, 5.0, 7.8]);                 // card 114.0, lines 114.4 / 117.0 / 119.8
+        // 1. teams pull with standard tools: helm install from the source to a cluster
+        tl.fromTo("#s10-a1", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 114.4);
+        fadeUp("#s10-ca", 115.0, 14);
+        fadeUp("#s10-cap1", 115.2, 8);
+        tl.fromTo("#s10-pc", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 110, y: 0, duration: 0.5, ease: "power1.inOut" }, 115.4);   // follows the dotted path: right to the elbow at x 1380,
+        tl.to("#s10-pc", { y: -180, duration: 0.7, ease: "power1.inOut" }, 115.9);
+        tl.to("#s10-pc", { x: 275, duration: 0.6, ease: "power1.inOut" }, 116.6);                          // then along the top run to the cluster
+        tl.fromTo("#s10-pc", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 117.2);
+        // the vulnerable (persimmon) workload is replaced by a trusted one
+        tl.fromTo("#s10-car", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 117.2);
+        tl.fromTo("#s10-cah", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 117.2);
+        tl.fromTo("#s10-cap1", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 117.2);
+        fadeUp("#s10-cap1b", 117.5, 8);
+        // 2. the platform team rolls it out to every cluster with SUSE Rancher Prime
+        tl.fromTo("#s10-a2", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 117.0);
+        fadeUp("#s10-prime", 117.4, 14);
+        tl.fromTo("#s10-fl", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 118.0);
+        [0, 1, 2].forEach((k) => {
+          fadeUp("#s10-f" + k, 118.2 + 0.3 * k, 14);
+          tl.fromTo("#s10-f" + k + "r", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 119.0 + 0.3 * k);
+          tl.fromTo("#s10-f" + k + "h", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 119.0 + 0.3 * k);
+        });
+        fadeUp("#s10-cap2", 119.2, 8);
+        // 3. optionally through your own registry (mirror)
+        fadeUp("#s10-mir", 119.8, 14);
+        tl.fromTo("#s10-ma", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 120.2);
+
+        // ================= 11. And my clusters only run what I trust (124-138): the gate, then Sue's reply to the CISO =================
+        tl.fromTo("#s11-sue", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.8)" }, 124.8);
+        fadeUp("#cl-c", 125.0, 14);
+        fadeUp("#gt-line", 125.0, 0);
+        fadeUp("#gt-badge", 125.0, 14);
+        lines("s11", 124, [2.2, 4.8, 7.4]);                  // card 126.0, lines 126.4 / 129.4 / 132.2
+        // pod 0: signed, passes the gate and takes the empty slot
+        tl.fromTo("#ip0", { opacity: 0, x: 0 }, { opacity: 1, x: 280, duration: 1.0, ease: "power2.out" }, 126.8);
+        pulse("#gt-ok", 127.8, 1);
+        tl.to("#ip0", { x: 580, duration: 1.2, ease: "power2.inOut" }, 128.2);
+        tl.fromTo("#ip0", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 129.4);
+        tl.fromTo("#cl-land", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 129.4);
+        // pod 1: the unknown, unsigned nginx from scene 2 is turned away; pod 2: a privileged pod is turned away too
+        [{ i: 1, s: 129.0 }, { i: 2, s: 130.8 }].forEach((p) => {
+          tl.fromTo("#ip" + p.i, { opacity: 0, x: 0 }, { opacity: 1, x: 280, duration: 1.0, ease: "power2.out" }, p.s);
+          pulse("#gt-bad", p.s + 1.0, 1);
+          tl.fromTo("#ipx" + p.i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, p.s + 1.0);
+          tl.to("#ip" + p.i, { x: 170, duration: 0.7, ease: "power2.in" }, p.s + 1.5);
+          tl.fromTo("#ip" + p.i, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, p.s + 1.9);
+        });
+        fadeUp("#gt-rej", 130.2, 12);
+        fadeOut("#gt-rej", 133.0);
+                fadeOut("#cluster-clip", 134.5);
+
+        // ================= 11b. Monday, 17:30 (135-143): the office again, Sue walks out, the lights go off, her reply to the CISO closes the film =================
+                tl.fromTo("#s11b-svg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 135.0);
+        tl.fromTo("#s11b-building", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 135.0);
+        fadeUp("#s11b-date", 135.4);
+        fadeUp("#s11b-mail", 137.0, 20);                     // Sue's reply to the CISO, left side under the dateline
+        fadeUp("#s11b-res", 139.5, 8);
+        [1, 3, 4, 6, 9, 10, 2, 7, 0, 11].forEach((k, i) => tl.fromTo("#s11b-w" + k, { opacity: 0.8 }, { opacity: 0, duration: 0.6, ease: "power2.in", immediateRender: false }, 139.2 + 0.22 * i));
+
+        // ================= 12. End card, 143-157 =================
+        fadeUp("#e-h", 143.6);
+        fadeUp("#e-sub", 145.0);
+        fadeUp("#e-link", 146.4, 14);
+        fadeUp("#e-qr", 146.0, 20);
+        fadeUp("#e-qr-cap", 146.8, 12);
+        fadeUp("#e-sue", 147.4, 12);
+        fadeUp("#e-quote", 148.0, 12);
+        fadeUp("#e-who", 148.6, 8);
+
+
+        // ---------- gentle ambient motion so long reading holds never freeze ----------
+        for (let i = 0; i < 6; i++) tl.fromTo("#s3-c" + i, { scale: 1 }, { scale: 1.07, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 31.2 + 0.6 * i);
+        for (let i = 0; i < 3; i++) {
+          tl.fromTo("#s4-sv" + i, { scale: 1 }, { scale: 1.18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 43.8 + 0.7 * i);
+          tl.fromTo("#s4-pp" + i, { scale: 1 }, { scale: 1.18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 45.9 + 0.5 * i);
+        }
+
+        // ---------- procedural parts: a pure function of t ----------
+        const sue = $("s1-sue"), legL = $("s1-legl"), legR = $("s1-legr"), armL = $("s1-armb"), armR = $("s1-armr");
+        const beam = $("sc-beam");
+        const tcs = Array.from({ length: 7 }, (_, k) => ({ g: $("sc-tc" + k), h: $("sc-th" + k), t: $("sc-tt" + k), k: $("sc-tk" + k) }));
+        const perfr = $("sc-perfr");
+        const evs = [3, 5].map((k, n) => ({ g: $("sc-ev" + n), k }));
+        const scw = $("sc-world"), scn = $("sc-nb"), medal = $("s9-medal");
+        const world = $("s5-world"), st1 = $("s5-st1"), st2 = $("s5-st2"), rgs = Array.from({ length: 17 }, (_, j) => $("s5-rg" + j));
+        const e2io = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+        function render(t) {
+          // Sue walks in from the left and steps through the door
+          const p = seg(t, 0.5, 6.9);
+          const x = lerp(-120, 1480, e2o(p));
+          const speed = clamp01((1 - p) * 3);
+          const ph = (x / 95) * Math.PI;
+          const A = Math.sin(ph) * 24 * speed;
+          legL.setAttribute("transform", "translate(-8 -92) rotate(" + A.toFixed(2) + ")");
+          legR.setAttribute("transform", "translate(8 -92) rotate(" + (-A).toFixed(2) + ")");
+          armL.setAttribute("transform", "translate(0 -176) rotate(" + (A * 1.05).toFixed(2) + ")");
+          armR.setAttribute("transform", "translate(0 -176) rotate(" + (-A * 1.05).toFixed(2) + ")");
+          const bob = Math.abs(Math.sin(ph)) * 5 * speed;
+          sue.setAttribute("transform", "translate(" + x.toFixed(2) + " " + (930 - bob).toFixed(2) + ") scale(0.78)");
+          sue.setAttribute("opacity", (seg(t, 0.4, 0.3) * (1 - seg(t, 7.5, 0.5))).toFixed(3));
+
+
+          // scene 9: the medal drops onto the box at 106.6 s (0.55 s fall, ease-in), lands with a squash
+          {
+            const mu = clamp01((t - 106.6) / 0.55), me = mu * mu;
+            const sq = t >= 107.15 && t < 107.33 ? 1 + 0.12 * Math.sin((Math.PI * (t - 107.15)) / 0.18) : 1;
+            medal.setAttribute("transform", "translate(0 " + (-360 * (1 - me)).toFixed(2) + ") rotate(" + (-38 * (1 - me)).toFixed(2) + ") scale(" + ((1.7 - 0.7 * me) * sq).toFixed(4) + ")");
+            medal.setAttribute("opacity", clamp01(mu * 8).toFixed(3));
+          }
+          // scene 7: the camera pulls from the wide shelf into one artifact (2.4 s, ease-in-out); the neighbours fade as it closes in
+          const u7 = e2io(seg(t, 76.8, 2.4));
+          scw.setAttribute("transform", "translate(1424 " + lerp(590, 540, u7).toFixed(2) + ") scale(" + lerp(0.5, 1, u7).toFixed(4) + ") translate(-1424 -540)");
+          scn.setAttribute("opacity", (1 - clamp01(u7 * 1.8)).toFixed(3));
+          // the tape of days runs beneath the artifact (130 px per day, 1.6 s a day), Monday to Sunday
+          const PXS = 130 / 1.6;
+          tcs.forEach((c, k) => {
+            const Tk = 74.0 + 1.6 * k + 0.8, cx = 1424 + (Tk - t) * PXS;
+            c.g.setAttribute("transform", "translate(" + cx.toFixed(2) + " 757)");
+            const hi = clamp01(1 - Math.abs(cx - 1424) / 66);
+            c.h.setAttribute("opacity", hi.toFixed(3));
+            c.t.setAttribute("fill", hi > 0.5 ? "#0c322c" : "#ffffff");
+            c.k.setAttribute("opacity", seg(t, Tk, 0.3).toFixed(3));
+          });
+          evs.forEach((e) => {
+            const Tk = 74.0 + 1.6 * e.k + 0.8, cx = 1424 + (Tk - t) * PXS;
+            e.g.setAttribute("transform", "translate(" + cx.toFixed(2) + " 826)");
+            e.g.setAttribute("opacity", (seg(t, Tk, 0.3) * clamp01((cx - 1070) / 60)).toFixed(3));   // fades out before it reaches the left edge of the tape
+          });
+          perfr.setAttribute("fill", "url(#sc-perf)");
+          document.getElementById("sc-perf").setAttribute("patternTransform", "translate(" + (-(t * PXS) % 36).toFixed(2) + " 0)");
+          // the daily scan beam: across the whole shelf in the wide shot, across the one artifact when zoomed in
+          if (t >= 74.0 && t < 85.2) {
+            const f = ((t - 74.0) % 1.6) / 1.6, bx0 = lerp(1060, 1169, u7), bx1 = lerp(1790, 1679, u7);
+            beam.setAttribute("x", (bx0 + (bx1 - bx0) * f - 13).toFixed(2));
+            beam.setAttribute("y", lerp(300, 375, u7).toFixed(2));
+            beam.setAttribute("height", lerp(380, 330, u7).toFixed(2));
+            beam.setAttribute("opacity", (0.38 * Math.sin(Math.PI * f)).toFixed(3));
+          } else beam.setAttribute("opacity", "0");
+
+
+          // scene 5: the helix turns (pure function of t) and the camera pulls back from the nucleus (2.4 s, ease-in-out)
+          const zs = lerp(2.6, 1, e2io(seg(t, 51.6, 2.4)));
+          world.setAttribute("transform", "translate(1295 632) scale(" + zs.toFixed(4) + ") translate(-1295 -632)");
+          const hph = (t - 48) * 1.5, HH = 420, AA = 58, KK = (2 * Math.PI * 2.2) / HH;
+          let d1 = "", d2 = "";
+          for (let n = 0; n <= 56; n++) {
+            const yy = -HH / 2 + (HH * n) / 56;
+            d1 += (n ? " L" : "M") + (AA * Math.sin(KK * yy + hph)).toFixed(1) + " " + yy.toFixed(1);
+            d2 += (n ? " L" : "M") + (AA * Math.sin(KK * yy + hph + Math.PI)).toFixed(1) + " " + yy.toFixed(1);
+          }
+          st1.setAttribute("d", d1);
+          st2.setAttribute("d", d2);
+          rgs.forEach((r, j) => {
+            const yy = -HH / 2 + 10 + ((HH - 20) * j) / 16, xx = AA * Math.sin(KK * yy + hph);
+            r.setAttribute("x1", xx.toFixed(1)); r.setAttribute("x2", (-xx).toFixed(1)); r.setAttribute("y1", yy.toFixed(1)); r.setAttribute("y2", yy.toFixed(1));
+            r.setAttribute("opacity", (0.25 + 0.6 * Math.abs(Math.cos(KK * yy + hph))).toFixed(2));
+          });
+
+          // closing beat: Sue leaves through the door and walks off to the left
+          {
+            const q = seg(t, 136.0, 6.2), qx = lerp(1480, -140, q * q * (3 - 2 * q) * 0.6 + q * 0.4);
+            const sp = q > 0 && q < 1 ? 1 : 0, ph2 = (qx / 95) * Math.PI, A2 = Math.sin(ph2) * 24 * sp, bob2 = Math.abs(Math.sin(ph2)) * 5 * sp;
+            $("s11b-legl").setAttribute("transform", "translate(-8 -92) rotate(" + A2.toFixed(2) + ")");
+            $("s11b-legr").setAttribute("transform", "translate(8 -92) rotate(" + (-A2).toFixed(2) + ")");
+            $("s11b-armb").setAttribute("transform", "translate(0 -176) rotate(" + (A2 * 1.05).toFixed(2) + ")");
+            $("s11b-armr").setAttribute("transform", "translate(0 -176) rotate(" + (-A2 * 1.05).toFixed(2) + ")");
+            $("s11b-sue").setAttribute("transform", "translate(" + qx.toFixed(2) + " " + (930 - bob2).toFixed(2) + ") scale(-0.78 0.78)");
+            $("s11b-sue").setAttribute("opacity", (seg(t, 136.0, 0.3) * (1 - seg(t, 141.2, 0.8))).toFixed(3));
+          }
+          runTypers(t);
+        }
+        const proxy = { t: 0 };
+        tl.fromTo(proxy, { t: 0 }, { t: 157, duration: 157, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+        render(0);
+
+        // `tl` above is authored in its own time. WARP maps film time -> authored time as [film, authored] pairs.
+        // Identity for the silent copy; when the voiceover arrives, add one pair per scene start and a few inner beats (see ../CLAUDE.md).
+        const WARP = [[0, 0], [157, 157]];
+        const warp = (T) => {
+          for (let i = 0; i < WARP.length - 1; i++) {
+            const [n0, a0] = WARP[i], [n1, a1] = WARP[i + 1];
+            if (T <= n1) return a0 + ((Math.max(T, n0) - n0) * (a1 - a0)) / (n1 - n0);
+          }
+          return WARP[WARP.length - 1][1];
+        };
+        const film = gsap.timeline({ paused: true });
+        const drive = { t: 0 };
+        film.fromTo(drive, { t: 0 }, { t: 157, duration: 157, ease: "none", onUpdate: () => tl.time(warp(drive.t), false) }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = film;
+      })();
+    </script>
+  </body>
+</html>
